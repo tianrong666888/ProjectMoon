@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="飞行控制页任务控制大屏：推力方向角与推力调节、实际航迹实线与预判航迹虚线对比、五类预判终点、遥测状态灯与飞行HUD">
+  <defs>
+    <pattern id="mcgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#162035" stroke-width="1"/>
+    </pattern>
+    <style>
+      text{font-family:"Noto Sans SC","Microsoft YaHei",Inter,sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:16px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:14px;fill:#8BA3C7}
+      .ts{font-size:13px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .num{font-family:"JetBrains Mono","SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;fill:#FFB800}
+      .num-s{font-family:"JetBrains Mono","SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;fill:#FFB800}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="#0B1120"/>
+  <rect width="1000" height="640" fill="url(#mcgrid)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#111827"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#1E3A5F" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="4" fill="#1E3A5F"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#00D4FF">广寒宫任务</text>
+  <text x="152" y="38" class="tt">飞行控制 / MISSION CONTROL</text>
+  <text x="676" y="27" class="tiny">PHASE 2 / 5</text>
+  <circle cx="790" cy="22" r="6" fill="#162035" stroke="#4A6080"/><text x="790" y="46" text-anchor="middle" class="tiny">1</text>
+  <circle cx="838" cy="22" r="6" fill="#FFB800"/><text x="838" y="46" text-anchor="middle" class="tiny">2</text>
+  <circle cx="886" cy="22" r="6" fill="#162035" stroke="#4A6080"/><text x="886" y="46" text-anchor="middle" class="tiny">3</text>
+  <circle cx="934" cy="22" r="6" fill="#162035" stroke="#4A6080"/><text x="934" y="46" text-anchor="middle" class="tiny">4</text>
+  <circle cx="982" cy="22" r="6" fill="#162035" stroke="#4A6080"/><text x="982" y="46" text-anchor="middle" class="tiny">5</text>
+
+  <!-- 主视觉：地球弧面（控制屏示意图，无渐变） -->
+  <circle cx="500" cy="1000" r="576" fill="none" stroke="#00D4FF" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="500" cy="1000" r="560" fill="#1E3A5F" stroke="#00D4FF" stroke-width="1.5"/>
+  <path d="M300 496 q38 -18 78 -6 q18 8 2 20 q-40 14 -74 -2 q-14 -6 -6 -12 Z" fill="#162035"/>
+  <path d="M600 484 q34 -14 66 0 q12 8 -4 16 q-34 10 -60 -4 q-10 -6 -2 -12 Z" fill="#162035"/>
+  <text x="500" y="578" text-anchor="middle" font-size="12" fill="#8BA3C7">地球表面 / SURFACE</text>
+  <path d="M292 432 Q500 396 708 432" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text x="700" y="424" text-anchor="end" class="tiny">200 km 入轨高度参考线</text>
+
+  <!-- 图例：线型 + 直标 + 文字，非色彩区分 -->
+  <rect x="290" y="86" width="412" height="94" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <line x1="304" y1="112" x2="344" y2="112" stroke="#00D4FF" stroke-width="3"/>
+  <text x="352" y="117" font-size="13" fill="#E8F0FE">—— 实际航迹（已飞过）</text>
+  <line x1="304" y1="140" x2="344" y2="140" stroke="#FFB800" stroke-width="3" stroke-dasharray="9 6"/>
+  <text x="352" y="145" font-size="13" fill="#E8F0FE">---- 预判航迹（锁定当前角度/推力）</text>
+  <circle cx="310" cy="166" r="9" fill="#26DE81"/><text x="310" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1120">√</text><text x="324" y="170" class="tiny">入轨</text>
+  <circle cx="378" cy="166" r="9" fill="#FF4757"/><text x="378" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1120">×</text><text x="392" y="170" class="tiny">坠毁</text>
+  <circle cx="446" cy="166" r="9" fill="#FF9F43"/><text x="446" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1120">!</text><text x="460" y="170" class="tiny">燃料耗尽</text>
+  <circle cx="546" cy="166" r="9" fill="#00D4FF"/><text x="546" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1120">↑</text><text x="560" y="170" class="tiny">逃逸</text>
+  <circle cx="614" cy="166" r="9" fill="#8BA3C7"/><text x="614" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1120">…</text><text x="628" y="170" class="tiny">未定</text>
+
+  <!-- 实际航迹：青色实线 + 沿线直标 -->
+  <path d="M330 470 C350 340 430 220 620 180" fill="none" stroke="#00D4FF" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="380,270 370,274 377,281" fill="#00D4FF"/>
+  <text x="352" y="360" font-size="12" fill="#00D4FF" transform="rotate(-58 352 360)">实际航迹</text>
+  <text x="336" y="452" class="ts">发射点</text>
+  <circle cx="330" cy="470" r="4" fill="#00D4FF"/>
+
+  <!-- 预判航迹：琥珀虚线 + 沿线直标 -->
+  <path d="M442 262 C500 220 590 190 690 210" fill="none" stroke="#FFB800" stroke-width="3" stroke-dasharray="11 7" stroke-linecap="round"/>
+  <polygon points="566,206 554,208 560,216" fill="#FFB800"/>
+  <text x="552" y="192" font-size="12" fill="#FFB800" transform="rotate(-8 552 192)">预判航迹</text>
+  <circle cx="690" cy="210" r="13" fill="none" stroke="#26DE81" stroke-width="2"/>
+  <circle cx="690" cy="210" r="8" fill="#26DE81"/>
+  <path d="M686 210 l3 3 l6 -7" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="716" y="256" text-anchor="end" font-size="12" fill="#26DE81">预判终点：√ 入轨成功</text>
+  <text x="716" y="278" text-anchor="end" class="num-s">预判至 T+142 s</text>
+
+  <!-- 火箭 + pitch 参考水平线 -->
+  <line x1="442" y1="262" x2="498" y2="262" stroke="#8BA3C7" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M482 262 A40 40 0 0 0 475 239" fill="none" stroke="#FFB800" stroke-width="1.8"/>
+  <text x="494" y="248" font-size="12" fill="#FFB800">pitch 35°</text>
+  <g transform="translate(442,262) rotate(55)" stroke-linejoin="round">
+    <polygon points="0,-20 -8,-4 8,-4" fill="#E8F0FE" stroke="#8BA3C7"/>
+    <rect x="-8" y="-4" width="16" height="24" fill="#E8F0FE" stroke="#8BA3C7"/>
+    <rect x="-8" y="7" width="16" height="5" fill="#FF4757"/>
+    <polygon points="-5,20 5,20 0,32" fill="#FFB800"/>
+  </g>
+  <text x="392" y="322" text-anchor="end" class="tiny">当前位置</text>
+  <path d="M396 318 L432 284" fill="none" stroke="#00D4FF" stroke-width="1.2"/>
+
+  <!-- Δv 联动：三项恒等 -->
+  <rect x="298" y="534" width="404" height="30" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="310" y="554" font-family="JetBrains Mono,SF Mono,Consolas,monospace" font-size="12" fill="#E8F0FE">实飞已花 1.20 / 预判再花 8.20 / 预判后剩余 3.72 km/s</text>
+
+  <!-- LEO 子步骤 -->
+  <text x="298" y="606" class="tiny">LEO 子步骤</text>
+  <rect x="376" y="590" width="92" height="26" rx="4" fill="#1E3A5F" stroke="#26DE81"/>
+  <text x="422" y="608" text-anchor="middle" font-size="11" fill="#26DE81">垂直起飞 √</text>
+  <rect x="476" y="590" width="92" height="26" rx="4" fill="#FF9F43"/>
+  <text x="522" y="608" text-anchor="middle" font-size="11" font-weight="700" fill="#0B1120">重力转弯</text>
+  <rect x="576" y="590" width="92" height="26" rx="4" fill="#1E3A5F" stroke="#4A6080"/>
+  <text x="622" y="608" text-anchor="middle" font-size="11" fill="#8BA3C7">滑行入轨</text>
+
+  <!-- 左：控制区 -->
+  <rect x="24" y="80" width="250" height="528" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="44" y="112" class="hd">飞行控制</text>
+  <line x1="44" y1="126" x2="254" y2="126" stroke="#1E3A5F"/>
+
+  <text x="44" y="156" class="tl">推力方向角 pitch</text>
+  <text x="254" y="156" text-anchor="end" class="num">35°</text>
+  <rect x="44" y="176" width="210" height="6" rx="2" fill="#1E3A5F"/>
+  <rect x="44" y="176" width="82" height="6" rx="2" fill="#FF9F43"/>
+  <circle cx="126" cy="179" r="8" fill="#E8F0FE" stroke="#FF9F43" stroke-width="2"/>
+  <text x="44" y="204" class="tiny">0° 水平</text>
+  <text x="149" y="204" text-anchor="middle" class="tiny">45°</text>
+  <text x="254" y="204" text-anchor="end" class="tiny">90° 垂直</text>
+
+  <text x="44" y="234" class="tl">推力 throttle</text>
+  <text x="254" y="234" text-anchor="end" class="num">78%</text>
+  <rect x="44" y="254" width="210" height="6" rx="2" fill="#1E3A5F"/>
+  <rect x="44" y="254" width="164" height="6" rx="2" fill="#FF9F43"/>
+  <circle cx="208" cy="257" r="8" fill="#E8F0FE" stroke="#FF9F43" stroke-width="2"/>
+  <text x="44" y="282" class="tiny">0%</text>
+  <text x="254" y="282" text-anchor="end" class="tiny">100%</text>
+  <text x="44" y="298" class="tiny">步长 5% · 0% 即关机</text>
+
+  <line x1="44" y1="308" x2="254" y2="308" stroke="#1E3A5F"/>
+  <text x="44" y="332" class="hd">发动机</text>
+  <rect x="44" y="344" width="100" height="42" rx="4" fill="#FF9F43"/>
+  <text x="94" y="372" text-anchor="middle" font-size="16" font-weight="700" fill="#0B1120">点火</text>
+  <rect x="154" y="344" width="100" height="42" rx="4" fill="#1E3A5F" stroke="#4A6080"/>
+  <text x="204" y="372" text-anchor="middle" font-size="16" fill="#8BA3C7">关机</text>
+  <text x="44" y="402" class="tiny">按钮与推力滑块是同一状态的两个入口</text>
+
+  <text x="44" y="430" class="hd">时间加速</text>
+  <rect x="44" y="444" width="62" height="36" rx="4" fill="#FFB800"/>
+  <text x="75" y="468" text-anchor="middle" class="num-s">1x</text>
+  <rect x="112" y="444" width="62" height="36" rx="4" fill="#1E3A5F" stroke="#4A6080"/>
+  <text x="143" y="468" text-anchor="middle" font-size="14" fill="#8BA3C7">5x</text>
+  <rect x="180" y="444" width="74" height="36" rx="4" fill="#1E3A5F" stroke="#4A6080"/>
+  <text x="217" y="468" text-anchor="middle" font-size="14" fill="#8BA3C7">20x</text>
+
+  <line x1="44" y1="500" x2="254" y2="500" stroke="#1E3A5F"/>
+  <rect x="44" y="516" width="20" height="20" rx="4" fill="#1E3A5F" stroke="#FFB800"/>
+  <text x="54" y="531" text-anchor="middle" font-size="12" font-weight="700" fill="#FFB800">i</text>
+  <text x="74" y="531" font-size="13" fill="#E8F0FE">重力转弯</text>
+  <text x="44" y="550" font-size="12" fill="#8BA3C7">先垂直爬升钻出稠密大气，</text>
+  <text x="44" y="568" font-size="12" fill="#8BA3C7">再慢慢把火箭压向水平——</text>
+  <text x="44" y="586" font-size="12" fill="#8BA3C7">斜着飞，重力少抢走速度，</text>
+  <text x="44" y="604" font-size="12" fill="#8BA3C7">同样的燃料能飞得更快。</text>
+
+  <!-- 右：遥测 HUD -->
+  <rect x="736" y="80" width="240" height="528" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="756" y="112" class="hd">飞行 HUD / TELEMETRY</text>
+  <line x1="756" y1="126" x2="956" y2="126" stroke="#1E3A5F"/>
+
+  <text x="756" y="152" class="ts">当前速度</text>
+  <text x="756" y="188" class="num">3.42</text><text x="840" y="188" font-size="12" fill="#8BA3C7">km/s</text>
+  <text x="756" y="222" class="ts">距地高度</text>
+  <text x="756" y="258" class="num">86</text><text x="812" y="258" font-size="12" fill="#8BA3C7">km</text>
+  <text x="756" y="292" class="ts">剩余 Δv（当前池）</text>
+  <text x="756" y="328" class="num">11.92</text><text x="844" y="328" font-size="12" fill="#8BA3C7">km/s</text>
+  <text x="756" y="362" class="ts">飞行路径角 γ</text>
+  <text x="756" y="398" class="num">+15°</text><text x="820" y="398" class="tiny">pitch=指向 γ=实际方向</text>
+  <text x="756" y="414" font-size="11" fill="#FF9F43">攻角 α = pitch − γ = 20°（越大越费燃料）</text>
+
+  <line x1="756" y1="428" x2="956" y2="428" stroke="#1E3A5F"/>
+  <text x="756" y="452" class="hd">预判结果</text>
+  <rect x="756" y="466" width="200" height="14" rx="2" fill="#162035"/>
+  <rect x="756" y="466" width="196" height="14" rx="2" fill="#26DE81"/>
+  <circle cx="770" cy="473" r="5" fill="#0B1120"/>
+  <path d="M767 473 l2 2 l4 -5" fill="none" stroke="#26DE81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="782" y="477" font-size="12" font-weight="700" fill="#0B1120">预判：√ 入轨成功</text>
+  <text x="756" y="506" class="tiny">锁定 pitch 35° / throttle 78% · 窗口 300 s</text>
+  <text x="756" y="534" class="num-s">预判至 T+142 s</text>
+  <circle cx="760" cy="553" r="4" fill="#26DE81"/><text x="770" y="557" font-size="10" fill="#26DE81">GNC GO</text>
+  <circle cx="830" cy="553" r="4" fill="#26DE81"/><text x="840" y="557" font-size="10" fill="#26DE81">ENG GO</text>
+  <circle cx="900" cy="553" r="4" fill="#FFB800"/><text x="910" y="557" font-size="10" fill="#FFB800">FUEL</text>
+  <text x="756" y="582" class="ts">修改角度或推力，虚线实时重画</text>
+  <text x="756" y="602" class="tiny">√入轨 ×坠毁 ○燃料耗尽 ↑逃逸 ○未定</text>
+
+  <text x="298" y="632" class="tiny">※ 数值为界面示意，以 physics-model / flight-control 为准 · MISSION CONTROL 子风格</text>
+</svg>

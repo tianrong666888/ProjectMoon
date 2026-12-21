@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="月面着陆草图：月面、下降火箭、反推火焰、距月高度下降率剩余燃料仪表、着陆判定与结算覆盖层">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1633"/><stop offset="1" stop-color="#122450"/>
+    </linearGradient>
+    <radialGradient id="earth" cx="35%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#4FC3E8"/><stop offset="0.55" stop-color="#1B6BB5"/><stop offset="1" stop-color="#0E3163"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5A623"/><stop offset="0.45" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E23B3B" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1B3A6B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8EDF2}
+      .hd{font-size:16px;font-weight:700;fill:#E8EDF2}
+      .tl{font-size:14px;fill:#D6DEE8}
+      .ts{font-size:13px;fill:#8FA0B8}
+      .tiny{font-size:10px;fill:#8FA0B8}
+      .tn{font-family:"Roboto Mono","Consolas",monospace;font-size:26px;font-weight:700;fill:#F5A623}
+      .note{font-size:11px;fill:#5A7099}
+      .lead{stroke:#5AD1E6;stroke-width:1.2;fill:none}
+      .dot{fill:#E23B3B}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg)"/>
+  <rect width="1000" height="640" fill="url(#grid)"/>
+
+  <!-- 星空与远处的地球 -->
+  <g fill="#8FA0B8" opacity="0.45">
+    <circle cx="60" cy="100" r="1.5"/><circle cx="210" cy="90" r="1"/><circle cx="470" cy="110" r="1.5"/>
+    <circle cx="640" cy="140" r="1"/><circle cx="880" cy="90" r="1.5"/><circle cx="960" cy="220" r="1"/>
+  </g>
+  <circle cx="100" cy="146" r="28" fill="url(#earth)" stroke="#4FC3E8" stroke-width="1"/>
+  <text x="100" y="192" text-anchor="middle" class="tiny">地球</text>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#0E1E40"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#2E4A7A" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#5AD1E6">中国航天科普</text>
+  <text x="152" y="38" class="tt">月面软着陆 · 动力下降</text>
+  <text x="676" y="27" class="tiny">阶段 5 / 5</text>
+  <circle cx="790" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="790" y="46" text-anchor="middle" class="tiny">1</text>
+  <circle cx="838" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="838" y="46" text-anchor="middle" class="tiny">2</text>
+  <circle cx="886" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="886" y="46" text-anchor="middle" class="tiny">3</text>
+  <circle cx="934" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="934" y="46" text-anchor="middle" class="tiny">4</text>
+  <circle cx="982" cy="22" r="7" class="dot"/><text x="982" y="46" text-anchor="middle" class="tiny">5</text>
+
+  <!-- 月面 -->
+  <path d="M0 500 Q140 470 280 495 T560 490 T1000 480 L1000 640 L0 640 Z" fill="#B8BEC7" stroke="#D6DEE8" stroke-width="1.5"/>
+  <ellipse cx="150" cy="545" rx="42" ry="11" fill="#8C95A3"/>
+  <ellipse cx="620" cy="560" rx="56" ry="14" fill="#8C95A3"/>
+  <ellipse cx="850" cy="520" rx="30" ry="8" fill="#8C95A3"/>
+  <ellipse cx="370" cy="520" rx="46" ry="10" fill="#9CA4B0" opacity="0.6"/>
+
+  <!-- 高度标尺 -->
+  <line x1="300" y1="230" x2="300" y2="430" stroke="#5AD1E6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="292" y1="250" x2="308" y2="250" stroke="#5AD1E6"/>
+  <line x1="292" y1="330" x2="308" y2="330" stroke="#5AD1E6"/>
+  <line x1="292" y1="410" x2="308" y2="410" stroke="#5AD1E6"/>
+  <text x="286" y="254" text-anchor="end" class="tiny">100 m</text>
+  <text x="286" y="334" text-anchor="end" class="tiny">50 m</text>
+  <text x="286" y="414" text-anchor="end" class="tiny">10 m</text>
+  <line x1="300" y1="430" x2="470" y2="430" stroke="#F5A623" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="466" y="434" text-anchor="end" font-size="12" fill="#F5A623">当前 42 m</text>
+
+  <!-- 着陆区 -->
+  <ellipse cx="370" cy="510" rx="92" ry="18" fill="none" stroke="#5AD1E6" stroke-width="2" stroke-dasharray="7 6"/>
+  <ellipse cx="370" cy="510" rx="58" ry="11" fill="none" stroke="#5AD1E6" stroke-width="1.5"/>
+  <ellipse cx="370" cy="510" rx="28" ry="5" fill="none" stroke="#2FA84F" stroke-width="2"/>
+  <line x1="370" y1="486" x2="370" y2="534" stroke="#5AD1E6" stroke-width="1"/>
+  <line x1="266" y1="510" x2="474" y2="510" stroke="#5AD1E6" stroke-width="1"/>
+  <text x="370" y="552" text-anchor="middle" font-size="12" fill="#3A4354" font-weight="700">着陆区</text>
+
+  <!-- 下降中的火箭与反推火焰 -->
+  <g stroke-linejoin="round">
+    <!-- 下降的长征火箭：白色锥头 + 白色箭体 + 深灰分离环（红色仅国旗点睛） -->
+    <polygon points="370,182 356,210 384,210" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="356" y="210" width="28" height="150" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="356" y="280" width="28" height="4" fill="#4A5A72"/>
+    <g transform="translate(360,224)">
+      <rect x="0" y="0" width="12" height="8" fill="#E23B3B"/>
+      <circle cx="3" cy="2.7" r="1.1" fill="#F5A623"/>
+      <circle cx="6" cy="1.6" r="0.5" fill="#F5A623"/><circle cx="9" cy="3" r="0.5" fill="#F5A623"/>
+      <circle cx="9" cy="5.6" r="0.5" fill="#F5A623"/><circle cx="6" cy="6.6" r="0.5" fill="#F5A623"/>
+    </g>
+    <polygon points="362,360 378,360 382,372 358,372" fill="#4A5A72"/>
+    <line x1="356" y1="330" x2="334" y2="382" stroke="#8FA0B8" stroke-width="3"/>
+    <line x1="384" y1="330" x2="406" y2="382" stroke="#8FA0B8" stroke-width="3"/>
+    <line x1="328" y1="382" x2="342" y2="382" stroke="#8FA0B8" stroke-width="4"/>
+    <line x1="398" y1="382" x2="412" y2="382" stroke="#8FA0B8" stroke-width="4"/>
+    <polygon points="362,372 378,372 386,452 354,452" fill="url(#flame)"/>
+    <polygon points="366,372 374,372 378,418 362,418" fill="#FFE08A" opacity="0.85"/>
+  </g>
+  <text x="408" y="250" class="tl">动力下降中</text>
+  <path class="lead" d="M412 254 L436 300"/>
+
+  <!-- 左侧仪表 -->
+  <rect x="24" y="80" width="250" height="330" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <text x="44" y="112" class="hd">动力下降数据</text>
+  <line x1="44" y1="126" x2="254" y2="126" stroke="#2E4A7A"/>
+  <text x="44" y="154" class="ts">距月高度</text>
+  <text x="44" y="192" class="tn">42</text>
+  <text x="104" y="192" font-size="14" fill="#F5A623">m</text>
+  <text x="44" y="232" class="ts">下降率</text>
+  <text x="44" y="268" font-family="Roboto Mono,Consolas,monospace" font-size="26" font-weight="700" fill="#2FA84F">1.8</text>
+  <text x="110" y="268" font-size="14" fill="#2FA84F">m/s</text>
+  <rect x="44" y="282" width="84" height="6" rx="3" fill="#2FA84F"/>
+  <rect x="128" y="282" width="84" height="6" fill="#F5A623"/>
+  <rect x="212" y="282" width="42" height="6" rx="3" fill="#E23B3B"/>
+  <polygon points="87,292 93,292 90,297" fill="#E8EDF2"/>
+  <text x="44" y="312" class="tiny">绿 &lt;2　黄 2–5　红 &gt;5 m/s</text>
+  <text x="44" y="340" class="ts">剩余燃料</text>
+  <text x="44" y="370" class="tn">18%</text>
+  <rect x="44" y="380" width="210" height="6" rx="3" fill="#2E4A7A"/>
+  <rect x="44" y="380" width="38" height="6" rx="3" fill="#F5A623"/>
+  <text x="254" y="404" text-anchor="end" font-size="12" fill="#2FA84F">安全范围 √</text>
+
+  <!-- 右侧控制 -->
+  <rect x="726" y="80" width="250" height="330" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <text x="746" y="112" class="hd">着陆控制</text>
+  <line x1="746" y1="126" x2="956" y2="126" stroke="#2E4A7A"/>
+  <rect x="746" y="140" width="210" height="48" rx="8" fill="#C1121F"/>
+  <text x="851" y="171" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">反推</text>
+  <rect x="746" y="198" width="210" height="40" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="851" y="224" text-anchor="middle" font-size="15" fill="#D6DEE8">关机</text>
+  <line x1="746" y1="254" x2="956" y2="254" stroke="#2E4A7A"/>
+  <text x="746" y="282" class="hd">着陆判定</text>
+  <text x="746" y="312" class="ts">下降率 ≤ 2 m/s</text>
+  <text x="746" y="338" class="ts">姿态垂直 ≤ 5°</text>
+  <text x="746" y="366" font-size="14" font-weight="700" fill="#2FA84F">→ 着陆成功 √</text>
+
+  <!-- 底部提示条 -->
+  <rect x="24" y="584" width="952" height="44" rx="10" fill="#122450" stroke="#2E4A7A"/>
+  <text x="44" y="612" class="ts">动力下降 · 点击「反推」降低下降率，保持垂直姿态，安全落到着陆区</text>
+  <circle cx="792" cy="606" r="10" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="792" y="611" text-anchor="middle" font-size="12" font-weight="700" fill="#5AD1E6">i</text>
+  <text x="810" y="610" class="tiny">月球无大气，降落伞没用</text>
+
+  <!-- 通用结算覆盖层（成功/失败复用同一版式） -->
+  <rect x="0" y="60" width="1000" height="580" fill="#0A1633" fill-opacity="0.32"/>
+  <g transform="translate(200,0)">
+  <rect x="290" y="120" width="420" height="400" rx="16" fill="#122450" stroke="#2FA84F" stroke-width="2"/>
+  <path d="M290 136 q0 -16 16 -16 h388 q16 0 16 16 v48 h-420 Z" fill="#1E5C43"/>
+  <circle cx="324" cy="152" r="14" fill="#2FA84F"/>
+  <path d="M317 152 l5 5 l9 -10" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="348" y="159" font-size="22" font-weight="700" fill="#FFFFFF">着陆成功</text>
+  <text x="310" y="214" font-size="14" fill="#D6DEE8">任务完成！探测器安全抵达月面。</text>
+  <line x1="310" y1="230" x2="690" y2="230" stroke="#2E4A7A"/>
+  <text x="310" y="256" class="ts">构型回显</text>
+  <text x="310" y="280" font-size="13" fill="#D6DEE8">4 助推器 + 大一级 + 大二级</text>
+  <text x="310" y="310" class="ts">本次 Δv 用量</text>
+  <text x="310" y="338" font-family="Roboto Mono,Consolas,monospace" font-size="19" font-weight="700" fill="#F5A623">12.80 / 13.12 km/s</text>
+  <rect x="310" y="348" width="380" height="8" rx="4" fill="#2E4A7A"/>
+  <rect x="310" y="348" width="370" height="8" rx="4" fill="#2FA84F"/>
+  <text x="310" y="378" class="hd">知识点回顾</text>
+  <text x="310" y="402" class="ts">① 齐奥尔科夫斯基公式　② 第一 / 第二宇宙速度</text>
+  <text x="310" y="424" class="ts">③ 近地点点火最省燃料　④ 月球引力约为地球 1/6</text>
+  <rect x="310" y="446" width="180" height="44" rx="8" fill="#C1121F"/>
+  <text x="400" y="474" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">再试一次</text>
+  <rect x="510" y="446" width="180" height="44" rx="8" fill="#1B3A6B" stroke="#5AD1E6"/>
+  <text x="600" y="474" text-anchor="middle" font-size="16" fill="#D6DEE8">换个构型</text>
+  <text x="310" y="508" class="note">失败态复用此版式：替换标题、状态色与失败原因</text>
+  </g>
+
+  <text x="24" y="634" class="note">※ 数值为界面示意，以 physics-model 为准</text>
+</svg>

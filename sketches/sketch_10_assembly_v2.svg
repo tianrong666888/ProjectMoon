@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="拼装页第二版草图：助推器0到10步进、三级选择、载荷步进器、双关口运力矩阵（环地10.0地月13.1）、登月舱段与最轻可行构型提示">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid10" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:24px;font-weight:700;fill:#FFB800}
+      .num-s{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;fill:#FFB800}
+      .lead{stroke:#00D4FF;stroke-width:1.2;fill:none}
+      .dot{fill:#FF4757}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg10)"/>
+  <rect width="1000" height="640" fill="url(#grid10)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">火箭配置 · 选最轻的可行方案</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">阶段 1 / 5　·　装配页 V2</text>
+
+  <!-- 左栏：配置项 -->
+  <rect x="20" y="72" width="330" height="548" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="102" class="hd">火箭配置</text>
+  <line x1="40" y1="112" x2="330" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 助推器 0-10 步进 -->
+  <text x="40" y="140" class="tl">助推器</text>
+  <text x="330" y="140" text-anchor="end" class="num-s">4 枚</text>
+  <rect x="40" y="152" width="290" height="34" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <!-- 已选区间：0→4 枚 -->
+  <rect x="40" y="152" width="115" height="34" fill="#1E3A5F"/>
+  <rect x="40" y="152" width="48" height="34" fill="#FFB800" opacity="0.22"/>
+  <!-- 滑块 -->
+  <circle cx="155" cy="169" r="9" fill="#FFB800"/>
+  <circle cx="155" cy="169" r="14" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.45"/>
+  <text x="155" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#0B1120">4</text>
+  <!-- 刻度 -->
+  <g class="tiny" text-anchor="middle">
+    <text x="40" y="204">0</text><text x="97" y="204">2</text><text x="155" y="204">4</text>
+    <text x="213" y="204">6</text><text x="271" y="204">8</text><text x="330" y="204">10</text>
+  </g>
+  <g stroke="#4A6080" stroke-width="1">
+    <line x1="40" y1="192" x2="40" y2="196"/><line x1="97" y1="192" x2="97" y2="196"/>
+    <line x1="155" y1="192" x2="155" y2="196"/><line x1="213" y1="192" x2="213" y2="196"/>
+    <line x1="271" y1="192" x2="271" y2="196"/><line x1="330" y1="192" x2="330" y2="196"/>
+  </g>
+  <text x="40" y="226" class="ts">步进 2 枚　·　0 / 2 / 4 / 6 / 8 / 10</text>
+
+  <line x1="40" y1="242" x2="330" y2="242" stroke="#1E3A5F"/>
+
+  <!-- 一级 / 二级 / 三级 -->
+  <text x="40" y="268" class="tl">一级</text>
+  <text x="330" y="268" text-anchor="end" class="ts">中</text>
+  <rect x="40" y="278" width="86" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="83" y="298" text-anchor="middle" class="ts">小</text>
+  <rect x="132" y="278" width="86" height="30" rx="4" fill="#FFB800"/>
+  <text x="175" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120">中</text>
+  <rect x="224" y="278" width="86" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="267" y="298" text-anchor="middle" class="ts">大</text>
+
+  <text x="40" y="334" class="tl">二级</text>
+  <text x="330" y="334" text-anchor="end" class="ts">大</text>
+  <rect x="40" y="344" width="86" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="83" y="364" text-anchor="middle" class="ts">小</text>
+  <rect x="132" y="344" width="86" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="175" y="364" text-anchor="middle" class="ts">中</text>
+  <rect x="224" y="344" width="86" height="30" rx="4" fill="#FFB800"/>
+  <text x="267" y="364" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120">大</text>
+
+  <!-- 三级（新增） -->
+  <text x="40" y="400" class="tl">三级</text>
+  <text x="330" y="400" text-anchor="end" class="ts">大</text>
+  <rect x="40" y="410" width="66" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="73" y="430" text-anchor="middle" class="ts">无</text>
+  <rect x="112" y="410" width="66" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="145" y="430" text-anchor="middle" class="ts">小</text>
+  <rect x="184" y="410" width="66" height="30" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="217" y="430" text-anchor="middle" class="ts">中</text>
+  <rect x="256" y="410" width="66" height="30" rx="4" fill="#FFB800"/>
+  <text x="289" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1120">大</text>
+  <text x="40" y="456" class="tiny">三级为可选段　·　「无」时整流罩延长覆盖</text>
+
+  <line x1="40" y1="472" x2="330" y2="472" stroke="#1E3A5F"/>
+
+  <!-- 载荷步进器（新增） -->
+  <text x="40" y="498" class="tl">载荷</text>
+  <rect x="40" y="510" width="290" height="44" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <rect x="40" y="510" width="52" height="44" rx="4" fill="#1E3A5F"/>
+  <text x="66" y="539" text-anchor="middle" font-size="20" font-weight="700" fill="#E8F0FE">−</text>
+  <text x="185" y="540" text-anchor="middle" class="num">6.0</text>
+  <text x="222" y="540" class="ts">t</text>
+  <rect x="278" y="510" width="52" height="44" rx="4" fill="#1E3A5F"/>
+  <text x="304" y="539" text-anchor="middle" font-size="20" font-weight="700" fill="#E8F0FE">+</text>
+  <text x="40" y="572" class="tiny">步进 0.5 t　·　范围 1.0 – 40.0 t　·　aria-live="polite"</text>
+
+  <!-- 质量与推重比 -->
+  <line x1="40" y1="586" x2="330" y2="586" stroke="#1E3A5F"/>
+  <text x="40" y="606" class="ts">起飞质量</text>
+  <text x="196" y="606" class="num-s">542.4 t</text>
+  <text x="252" y="606" class="ts">TWR</text>
+  <text x="330" y="606" text-anchor="end" class="num-s">2.09</text>
+
+  <!-- 中栏：火箭侧视图（10 助推器槽位） -->
+  <rect x="366" y="72" width="300" height="548" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="386" y="102" class="hd">火箭侧视</text>
+  <text x="646" y="102" text-anchor="end" class="tiny">助推器向外生长 · 芯级不移动</text>
+  <line x1="386" y1="112" x2="646" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 芯级 -->
+  <g stroke-linejoin="round">
+    <polygon points="516,148 496,196 536,196" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="500" y="196" width="32" height="92" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="499" y="284" width="34" height="4" fill="#4A5A72"/>
+    <rect x="498" y="288" width="36" height="150" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="499" y="438" width="34" height="12" fill="#8C95A3"/>
+    <polygon points="502,450 512,450 510,462 504,462" fill="#4A5A72"/>
+    <polygon points="514,450 524,450 522,462 516,462" fill="#4A5A72"/>
+  </g>
+  <!-- 国旗 -->
+  <g transform="translate(505,208)">
+    <rect x="0" y="0" width="14" height="9" fill="#E23B3B"/>
+    <circle cx="3.5" cy="3" r="1.2" fill="#FFB800"/>
+    <circle cx="7" cy="1.8" r="0.5" fill="#FFB800"/><circle cx="10" cy="3.4" r="0.5" fill="#FFB800"/>
+    <circle cx="10" cy="6.2" r="0.5" fill="#FFB800"/><circle cx="7" cy="7.2" r="0.5" fill="#FFB800"/>
+  </g>
+  <text x="516" y="264" text-anchor="middle" font-size="7" font-weight="700" fill="#2E4A7A">中国航天</text>
+
+  <!-- 三级段（可选，此处选中「大」） -->
+  <rect x="503" y="156" width="26" height="40" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+  <text x="516" y="180" text-anchor="middle" font-size="7" font-weight="700" fill="#2E4A7A">三级</text>
+
+  <!-- 助推器：4 枚（b1,b2 + b6,b7 在用，其余灰显） -->
+  <!-- 左 5 槽：b1 b2 在用，b3 b4 b5 灰显 -->
+  <g stroke-linejoin="round">
+    <polygon points="398,296 388,314 408,314" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="388" y="314" width="20" height="124" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="390,438 406,438 404,450 392,450" fill="#4A5A72"/>
+    <polygon points="412,296 402,314 422,314" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="402" y="314" width="20" height="124" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="404,438 420,438 418,450 406,450" fill="#4A5A72"/>
+    <!-- 灰显 b3 / b4 / b5 -->
+    <polygon points="426,296 416,314 436,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="416" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <polygon points="440,296 430,314 450,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="430" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <polygon points="454,296 444,314 464,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="444" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+  <!-- 右 5 槽：b6 b7 在用，b8 b9 b10 灰显 -->
+  <g stroke-linejoin="round">
+    <polygon points="634,296 624,314 644,314" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="624" y="314" width="20" height="124" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="626,438 642,438 640,450 628,450" fill="#4A5A72"/>
+    <polygon points="620,296 610,314 630,314" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="610" y="314" width="20" height="124" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="612,438 628,438 626,450 614,450" fill="#4A5A72"/>
+    <polygon points="606,296 596,314 616,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="596" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <polygon points="592,296 582,314 602,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="582" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <polygon points="578,296 568,314 588,314" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="568" y="314" width="20" height="124" fill="none" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+  <text x="516" y="482" text-anchor="middle" class="tiny">实线＝已装配　虚线＝空槽位</text>
+
+  <!-- i 知识气泡：三级为什么值得加，以及「不是越大越好」 -->
+  <circle cx="390" cy="516" r="10" fill="#0F172A" stroke="#00D4FF" stroke-width="1.5"/>
+  <text x="390" y="521" text-anchor="middle" font-size="12" font-weight="700" fill="#00D4FF">i</text>
+  <g font-size="9" fill="#4A6080">
+  <text x="406" y="510">三级：推进剂 12/18/26 t　干重 1.5/2.0/3.0 t</text>
+  <text x="406" y="522">Isp 460 s　推力 405/630/900 kN</text>
+  <text x="406" y="537">Isp 高于二级 450 s（真空段），干重仅一级的 1/8 ~ 1/6，</text>
+  <text x="406" y="549">却贡献全箭近三成的 Δv。级数效率决定重量。</text>
+  <text x="406" y="561">无三级到不了地月：10/M/L/无 账本上限 12.598 ＜ 13.1</text>
+  <text x="406" y="575">—— 10 枚助推器也补不回三级的位置。</text>
+  <text x="406" y="587">刚够就好：6/L/L/M 707.4 t vs 6/L/L/L 716.4 t，</text>
+  <text x="406" y="601">多 9.0 t 只多 0.08 km/s。0 枚助推器也能入轨（242.9 t）。</text>
+  </g>
+
+  <!-- 引出标注 -->
+  <circle cx="516" cy="164" r="3" class="dot"/><path class="lead" d="M516 164 L560 130"/>
+  <text x="566" y="134" class="ts">三级（无/小/中/大）</text>
+  <circle cx="516" cy="200" r="3" class="dot"/><path class="lead" d="M516 200 L560 176"/>
+  <text x="566" y="180" class="ts">整流罩</text>
+  <circle cx="516" cy="300" r="3" class="dot"/><path class="lead" d="M516 300 L560 250"/>
+  <text x="566" y="254" class="ts">二级</text>
+  <circle cx="516" cy="360" r="3" class="dot"/><path class="lead" d="M516 360 L560 340"/>
+  <text x="566" y="344" class="ts">一级</text>
+  <circle cx="398" cy="380" r="3" class="dot"/><path class="lead" d="M398 380 L392 466"/>
+  <text x="392" y="482" text-anchor="middle" class="ts">助推器</text>
+  <circle cx="516" cy="456" r="3" class="dot"/><path class="lead" d="M516 456 L556 500"/>
+  <text x="562" y="504" class="ts">发动机喷口</text>
+
+  <!-- 右栏：三档运力矩阵 + 最轻可行构型 -->
+  <rect x="682" y="72" width="298" height="548" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="702" y="102" class="hd">运力读数</text>
+  <line x1="702" y1="112" x2="960" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 双关口运力矩阵（环地 10.0 / 地月 13.1；LOI 0.9 已移交登月舱） -->
+  <text x="702" y="136" class="ts">双关口运力（整箭可送质量）</text>
+  <rect x="702" y="148" width="123" height="92" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <rect x="837" y="148" width="123" height="92" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="763" y="168" text-anchor="middle" class="ts">环地轨道</text>
+  <text x="763" y="182" text-anchor="middle" class="tiny">关口 10.0 km/s</text>
+  <text x="898" y="168" text-anchor="middle" class="ts">地月转移</text>
+  <text x="898" y="182" text-anchor="middle" class="tiny">关口 13.1 km/s</text>
+
+  <text x="763" y="212" text-anchor="middle" class="num-s">19.6 t</text>
+  <text x="898" y="212" text-anchor="middle" class="num-s">4.0 t</text>
+  <text x="763" y="232" text-anchor="middle" font-size="11" fill="#26DE81">√ 可达</text>
+  <text x="898" y="232" text-anchor="middle" font-size="11" fill="#FF4757">× 差 2.0 t</text>
+
+  <!-- 登月舱段（独立行） -->
+  <line x1="702" y1="252" x2="960" y2="252" stroke="#1E3A5F"/>
+  <text x="702" y="272" class="ts">登月舱（独立段 · 不占火箭级）</text>
+  <text x="960" y="272" text-anchor="end" class="num-s">5.4 t</text>
+  <text x="702" y="290" class="tiny">干重 2.0 + 推进剂 3.4 · 池 2.8 km/s（LOI 0.9 + 着陆 1.9）</text>
+  <text x="702" y="304" class="tiny">能力 2922 m/s ≥ 2800　·　月面推重比 4.57　·　计入起飞质量</text>
+
+  <!-- 过重/不足对照行 -->
+  <line x1="702" y1="316" x2="960" y2="316" stroke="#1E3A5F"/>
+  <text x="702" y="338" class="tiny">同载荷换 6/L/L/M：起飞 707.4 t · 地月 6.1 t 刚好 √</text>
+  <text x="702" y="354" class="tiny">轻 ≠ 可达：省 165.0 t，却差 2.0 t 送不到地月</text>
+
+  <!-- Δv 明细 -->
+  <line x1="702" y1="372" x2="960" y2="372" stroke="#1E3A5F"/>
+  <text x="702" y="394" class="tl">总 Δv</text>
+  <text x="960" y="394" text-anchor="end" class="num-s">12.519 km/s</text>
+  <text x="702" y="418" class="ts">分级明细</text>
+  <text x="960" y="418" text-anchor="end" class="ts">b 1.35 · s1 2.85 · s2 3.66 · s3 4.65</text>
+
+  <!-- 最轻可行构型 -->
+  <line x1="702" y1="438" x2="960" y2="438" stroke="#1E3A5F"/>
+  <rect x="702" y="452" width="258" height="76" rx="4" fill="#0F172A" stroke="#26DE81"/>
+  <text x="716" y="474" font-size="12" fill="#26DE81">最轻可行构型（端到端 · 地月 13.1）</text>
+  <text x="716" y="496" class="tl" font-weight="700">6 / 大 / 大 / 中</text>
+  <text x="716" y="516" class="ts">起飞 707.4 t　·　Δv 13.124 km/s　·　TWR 2.25</text>
+
+  <!-- 差值提示 -->
+  <rect x="702" y="538" width="258" height="56" rx="4" fill="#0F172A" stroke="#FF9F43"/>
+  <text x="716" y="560" font-size="12" fill="#FF9F43">当前比它轻 165.0 t —— 但地月差 2.0 t</text>
+  <text x="716" y="580" class="tiny">s3 3.84 占 29%　·　实飞烧 9.8 入轨（含损失 2.1）</text>
+
+  <!-- 操作按钮 -->
+  <rect x="702" y="602" width="126" height="0" fill="none"/>
+  <text x="702" y="606" class="tiny">「推荐配置」＝ 自动选最轻可行构型</text>
+  <text x="702" y="620" class="tiny">当前构型：4 助推器 / 一级中 / 二级大 / 三级大</text>
+</svg>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="三段式入轨剖面草图：左栏高度剖面分转弯段平飞段与末端关机三段，262公里高度锁定线与关机点即近地点标注；右栏近地点远地点轨道示意与GUIDANCE制导参数卡，教学句不是把角度压平就算入轨还要速度够">
+  <defs>
+    <pattern id="grid20" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <clipPath id="clip20"><rect x="661" y="73" width="318" height="469"/></clipPath>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .mono{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;fill:#FFB800}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="#0B1120"/>
+  <rect width="1000" height="640" fill="url(#grid20)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">入轨剖面 · 三段式制导</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">示意剖面 · 数字用 v5 实测占位，物理线交付后微调</text>
+
+  <!-- ============ 左：高度剖面 ============ -->
+  <rect x="20" y="72" width="620" height="470" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="102" class="hd">高度剖面（6/L/L/M · T+0 → 关机）</text>
+  <text x="620" y="102" text-anchor="end" class="ts">高度 0–300 km · 时间 0–460 s</text>
+  <line x1="40" y1="112" x2="620" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 段区底色 -->
+  <rect x="60" y="120" width="159" height="280" fill="#1E3A5F" opacity="0.25"/>
+  <rect x="219" y="120" width="367" height="280" fill="#162035" opacity="0.25"/>
+
+  <!-- 262 km 锁定线 -->
+  <line x1="60" y1="155.5" x2="600" y2="155.5" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="600" y="148" text-anchor="end" font-size="11" fill="#FFB800">高度锁定 ≈262 km</text>
+
+  <!-- 绘图区框 + 网格 -->
+  <rect x="60" y="120" width="540" height="280" fill="none" stroke="#1E3A5F"/>
+  <g stroke="#1E3A5F" stroke-width="1">
+    <line x1="60" y1="213.3" x2="600" y2="213.3"/>
+    <line x1="60" y1="306.7" x2="600" y2="306.7"/>
+  </g>
+  <g font-size="9" fill="#4A6080" text-anchor="end">
+    <text x="54" y="404">0</text>
+    <text x="54" y="311">100</text>
+    <text x="54" y="217">200</text>
+    <text x="54" y="124">300 km</text>
+  </g>
+  <g font-size="9" fill="#4A6080" text-anchor="middle">
+    <text x="60" y="418">0</text>
+    <text x="195" y="418">115</text>
+    <text x="330" y="418">230</text>
+    <text x="465" y="418">345</text>
+    <text x="595" y="418">460 s</text>
+  </g>
+
+  <!-- 高度曲线（青实线，实测采样） -->
+  <polyline points="61,400 108,388.4 155,352.2 202,298.5 249,242.0 296,199.4 343,170.5 390,155.2 437,152.4 484,152.4 531,152.4 578,152.5 586,152.5" fill="none" stroke="#00D4FF" stroke-width="2.5"/>
+
+  <!-- 段界：转弯段结束（v=2500 m/s ≈ T+135） -->
+  <line x1="219" y1="120" x2="219" y2="400" stroke="#FF9F43" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="226" y="134" font-size="10" fill="#FF9F43">v = 2500 m/s</text>
+
+  <!-- ① 转弯段标注 -->
+  <text x="138" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#FFB800">① 转弯段</text>
+  <text x="138" y="257" text-anchor="middle" font-size="10" fill="#8BA3C7">pitch 90° → 20°（随速度线性）</text>
+  <text x="138" y="271" text-anchor="middle" font-size="10" fill="#8BA3C7">速度 0 → 2500 m/s</text>
+
+  <!-- ② 平飞段标注 -->
+  <text x="400" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#FFB800">② 平飞段</text>
+  <text x="400" y="232" text-anchor="middle" font-size="10" fill="#8BA3C7">比例控制把 vy 压向 0（贴地平行飞）</text>
+  <text x="400" y="246" text-anchor="middle" font-size="10" fill="#8BA3C7">高度锁定 ≈262 km · 不再爬升</text>
+
+  <!-- ③ 末端关机 -->
+  <line x1="586" y1="120" x2="586" y2="400" stroke="#26DE81" stroke-width="2"/>
+  <circle cx="586" cy="152.5" r="6" fill="#26DE81"/>
+  <text x="578" y="172" text-anchor="end" font-size="12" font-weight="700" fill="#26DE81">③ 末端关机 T+448 s</text>
+  <text x="578" y="188" text-anchor="end" font-size="10" fill="#8BA3C7">|γ| &lt; 1.15° 且 v ≥ 圆轨速度</text>
+  <text x="578" y="202" text-anchor="end" font-size="10" fill="#8BA3C7">关机点 = 近地点</text>
+  <path d="M578 196 L586 158" stroke="#26DE81" stroke-width="1"/>
+
+  <!-- 剖面脚注 -->
+  <text x="40" y="440" class="tiny">高度曲线实测自 prototype/physics.js guidance（dt=1.0）· 旧版判据「γ 拉平即入轨」会让近地点埋进地表，</text>
+  <text x="40" y="456" class="tiny">新判据补上「v ≥ 圆轨速度」→ 216 构型真轨道 200/216 · 近地点全部高出地表 · 撞地 0 · 逃逸 0 · 216 构型 p50 口径 |γ| ≤ 0.07°</text>
+  <text x="40" y="478" font-size="11" font-weight="700" fill="#E8F0FE">三段式一句话：先竖着长高度，再压平长速度，最后在「γ 平 ＋ 速度够」的瞬间关机。</text>
+  <text x="40" y="500" font-size="10" fill="#8BA3C7">关机后池余 3.31 km/s 全部留给奔月（TLI 需 3.11），不过度加速进大椭圆 —— 关机点就是最省油的近地点。</text>
+  <text x="40" y="522" class="tiny">段落颜色区分同时有编号＋文字直标（非色彩冗余）· 剖面段界 v=2500 m/s 与关机判定均读 CONFIG.GUIDANCE</text>
+
+  <!-- ============ 右：轨道示意 + 参数 ============ -->
+  <rect x="660" y="72" width="320" height="470" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="680" y="102" class="hd">关机后的轨道</text>
+  <text x="960" y="102" text-anchor="end" class="ts">近地点不埋地的关键</text>
+  <line x1="680" y1="112" x2="960" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 地球 + 轨道椭圆（裁剪进面板，地球顶 y=342，不侵入下方遥测区） -->
+  <g clip-path="url(#clip20)">
+    <circle cx="820" cy="522" r="180" fill="#0E3163" stroke="#4FC3E8" stroke-width="1.5" opacity="0.5"/>
+    <ellipse cx="820" cy="240" rx="115" ry="100" fill="none" stroke="#5AD1E6" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <!-- 近地点（关机点）：椭圆最低点，贴在地表上方 -->
+    <circle cx="820" cy="340" r="6" fill="#26DE81"/>
+    <line x1="820" y1="340" x2="752" y2="300" stroke="#26DE81" stroke-width="1"/>
+    <!-- 远地点：椭圆最高点 -->
+    <circle cx="820" cy="140" r="5" fill="#FFB800"/>
+    <line x1="820" y1="140" x2="888" y2="130" stroke="#FFB800" stroke-width="1"/>
+  </g>
+  <text x="747" y="296" text-anchor="end" font-size="11" font-weight="700" fill="#26DE81">近地点 = 关机点</text>
+  <text x="747" y="310" text-anchor="end" font-size="9" fill="#8BA3C7">高度 ≈262 km</text>
+  <text x="955" y="133" text-anchor="end" font-size="11" fill="#FFB800">远地点 · 关机速度 = 圆轨速度</text>
+
+  <!-- 遥测卡 -->
+  <line x1="680" y1="356" x2="960" y2="356" stroke="#1E3A5F"/>
+  <text x="680" y="382" class="ts">入轨高度（216 构型实测）</text>
+  <text x="960" y="384" text-anchor="end" class="num" font-size="18">≈262 km</text>
+  <text x="680" y="406" class="ts">末段飞行路径角</text>
+  <text x="960" y="408" text-anchor="end" class="num" font-size="18">|γ| ≤ 0.07°</text>
+  <text x="680" y="430" class="ts">末端关机速度门</text>
+  <text x="960" y="432" text-anchor="end" class="num" font-size="18">v ≥ v_circ</text>
+  <text x="680" y="448" class="tiny">真轨道 200/216 · 撞地 0 · 逃逸 0 · 旧判据 202 构型近地点埋地</text>
+
+  <!-- GUIDANCE 参数卡 -->
+  <line x1="680" y1="460" x2="960" y2="460" stroke="#1E3A5F"/>
+  <text x="680" y="480" class="ts">制导参数（CONFIG.GUIDANCE）</text>
+  <g class="mono" font-size="11" fill="#8BA3C7">
+    <text x="680" y="500">V_TURN 2500 · P0 90° · P1 20°</text>
+    <text x="680" y="518">KV 0.5 · GATE 0.02 rad · V_FRAC 1.0</text>
+  </g>
+  <text x="680" y="536" class="tiny">关机后池余 3.31 ≥ TLI 需求 3.11 · 不过度加速进大椭圆</text>
+
+  <!-- ============ 底部结论条 ============ -->
+  <rect x="20" y="556" width="960" height="64" rx="4" fill="#0F172A" stroke="#FF9F43" stroke-width="1.5"/>
+  <text x="44" y="584" font-size="14" font-weight="700" fill="#FFB800">不是把角度压平就算入轨 —— 还要速度够，否则平飞那一刻反而是最高点，下一秒就掉下来</text>
+  <text x="44" y="606" font-size="10" fill="#8BA3C7">v &lt; v_circ 时 γ=0 的那一刻其实是远地点，真近地点埋得更深 · 必须是「γ→0 且 v ≥ 圆轨速度」两个条件同时满足 · 关机点即近地点</text>
+
+  <text x="20" y="634" class="tiny">※ 数字为 v5 实测占位（入轨 ≈262 km · |γ|≤0.07°），物理线最终真值表交付后如有微差由主理人通知修订 · 以 physics-model.md §13.17 为准</text>
+</svg>

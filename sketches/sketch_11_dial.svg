@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="角度圆盘仪表草图：推力方向角0到90度刻度、绿色建议角度扇区、红色危险弧、可拖动指针与中心pitch读数">
+  <defs>
+    <linearGradient id="bg11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid11" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;fill:#FFB800}
+      .mono{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg11)"/>
+  <rect width="1000" height="640" fill="url(#grid11)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">控制飞行 · 推力方向角圆盘</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">阶段 2 / 5　·　控件规格</text>
+
+  <!-- ============ 左侧：圆盘仪表 ============ -->
+  <rect x="20" y="72" width="520" height="548" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="102" class="hd">角度 · 推力方向角 pitch</text>
+  <text x="520" y="102" text-anchor="end" class="tiny">正方表盘 · 随布局自适应</text>
+  <line x1="40" y1="112" x2="520" y2="112" stroke="#1E3A5F"/>
+
+  <!--
+    圆盘几何：中心 (270, 372)，半径 R=150
+    角度映射：0° → 左下 135° 方位（屏幕坐标，顺时针）；90° → 正上（270° 数学方位）
+    屏幕方位角 φ(θ) = 135° + θ*(135°/90°)... 让 θ=0 时指向左下(135°)，θ=90 时指向正上(270°)
+    线性映射：φ = 135° + θ * (270-135)/90 = 135° + 1.5θ
+    屏幕坐标：x = cx + R*cos(φ), y = cy + R*sin(φ)（y 向下）
+    φ=135° → cos=-0.707, sin=+0.707 → 左下 √
+    φ=270° → cos=0, sin=-1 → 正上 √
+  -->
+
+  <!-- 表盘外圈（先铺底，再画扇区，避免覆盖） -->
+  <circle cx="270" cy="372" r="150" fill="#0F172A" stroke="#1E3A5F" stroke-width="2"/>
+  <circle cx="270" cy="372" r="118" fill="none" stroke="#1E3A5F" stroke-width="1"/>
+  <circle cx="270" cy="372" r="86" fill="none" stroke="#162035" stroke-width="1"/>
+
+  <!-- 建议扇区 20°–30°（绿）：φ = 135+1.5θ，外弧 R150，内弧 R118 -->
+  <path d="M125.1 410.8 A150 150 0 0 1 120 372 L152 372 A118 118 0 0 0 156 402.5 Z" fill="#26DE81" fill-opacity="0.34" stroke="#26DE81" stroke-width="1.5"/>
+  <text x="104" y="428" text-anchor="end" font-size="11" fill="#26DE81">建议 20–30°</text>
+
+  <!-- 危险弧 >70°（红）：φ = 135+1.5θ -->
+  <path d="M195 242.1 A150 150 0 0 1 270 222 L270 254 A118 118 0 0 0 211 269.8 Z" fill="#FF4757" fill-opacity="0.3" stroke="#FF4757" stroke-width="1.5"/>
+  <text x="182" y="230" text-anchor="end" font-size="11" fill="#FF4757">危险 &gt;70°</text>
+
+  <!-- 刻度线：0/30/60/90 四档 + 每 10° 细刻度 -->
+  <g stroke="#4A6080" stroke-width="1.5">
+    <!-- 0° φ=135 → (164,478) -->
+    <line x1="164" y1="478" x2="196" y2="446"/>
+    <!-- 30° φ=180 → (120,372) -->
+    <line x1="120" y1="372" x2="152" y2="372"/>
+    <!-- 60° φ=225 → (164,266) -->
+    <line x1="164" y1="266" x2="196" y2="298"/>
+    <!-- 90° φ=270 → (270,222) -->
+    <line x1="270" y1="222" x2="270" y2="254"/>
+  </g>
+  <!-- 细刻度每 10° -->
+  <g stroke="#2E4A7A" stroke-width="1">
+    <line x1="221" y1="452" x2="232" y2="441"/>
+    <line x1="201" y1="414" x2="217" y2="410"/>
+    <line x1="191" y1="372" x2="207" y2="372"/>
+    <line x1="201" y1="330" x2="217" y2="334"/>
+    <line x1="221" y1="292" x2="232" y2="303"/>
+    <line x1="270" y1="286" x2="270" y2="306"/>
+    <line x1="319" y1="292" x2="308" y2="303"/>
+    <line x1="339" y1="330" x2="323" y2="334"/>
+    <line x1="349" y1="372" x2="333" y2="372"/>
+    <line x1="339" y1="414" x2="323" y2="410"/>
+    <line x1="319" y1="452" x2="308" y2="441"/>
+  </g>
+
+  <!-- 刻度数字 -->
+  <g class="mono" font-size="13" font-weight="700" fill="#8BA3C7" text-anchor="middle">
+    <text x="152" y="500">0°</text>
+    <text x="96" y="376">30°</text>
+    <text x="146" y="252">60°</text>
+    <text x="270" y="208">90°</text>
+  </g>
+  <!-- 方位提示 -->
+  <text x="186" y="512" text-anchor="middle" class="tiny">水平</text>
+  <text x="270" y="196" text-anchor="middle" class="tiny">垂直向上</text>
+
+  <!-- 指针：当前 58° → φ = 135 + 87 = 222° -->
+  <!-- x = 270+140*cos222 = 270+140*(-0.743)=270-104=166, y = 372+140*sin222 = 372+140*(-0.669)=372-93.7=278.3 -->
+  <line x1="270" y1="372" x2="166" y2="278.3" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="166" cy="278.3" r="11" fill="#FFB800"/>
+  <circle cx="166" cy="278.3" r="11" fill="none" stroke="#0B1120" stroke-width="2"/>
+  <circle cx="270" cy="372" r="9" fill="#0B1120" stroke="#FFB800" stroke-width="2"/>
+
+  <!-- 拖拽态：指针被抓住（active / pointerdown）——高亮环 + 手柄 + 实时气泡 -->
+  <circle cx="166" cy="278.3" r="20" fill="none" stroke="#FFB800" stroke-width="2" opacity="0.55"/>
+  <circle cx="166" cy="278.3" r="27" fill="none" stroke="#FFB800" stroke-width="1" opacity="0.25"/>
+  <g transform="translate(166,278.3)">
+    <path d="M-7 -10 L-7 -3 A7 7 0 0 0 7 -3 L7 -10" fill="none" stroke="#E8F0FE" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="-6" y="-19" width="12" height="9" rx="4" fill="#E8F0FE"/>
+  </g>
+  <rect x="196" y="216" width="96" height="34" rx="4" fill="#0B1120" stroke="#FFB800" stroke-width="1.5"/>
+  <text x="244" y="237" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#FFB800">58°</text>
+  <path d="M200 244 L172 266" stroke="#FFB800" stroke-width="1.5"/>
+
+  <!-- 中心读数 -->
+  <text x="270" y="346" text-anchor="middle" class="num">58°</text>
+  <text x="270" y="364" text-anchor="middle" class="ts">pitch</text>
+  <text x="270" y="404" text-anchor="middle" class="tiny">推力方向角</text>
+
+  <!-- 拖拽提示 -->
+  <path d="M300 300 L336 268" stroke="#4A6080" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="342" y="266" class="ts">可拖动指针</text>
+  <text x="342" y="284" class="tiny">pointerdown / move / up</text>
+
+  <!-- 语义说明 -->
+  <line x1="40" y1="520" x2="520" y2="520" stroke="#1E3A5F"/>
+  <text x="40" y="542" class="ts">0° = 贴地水平　·　90° = 垂直向上　·　相对当地水平面</text>
+  <text x="40" y="562" class="tiny">role="slider"　aria-valuenow=58　aria-valuemin=0　aria-valuemax=90</text>
+  <text x="40" y="580" class="tiny">键盘通道：保留原生 range（opacity:0，仍可 Tab 聚焦 + 方向键）</text>
+  <text x="40" y="602" class="tiny">pitch 指火箭指向；γ 才是实际速度方向，两者之差为攻角 α</text>
+
+  <!-- ============ 右侧：状态与建议 ============ -->
+  <rect x="556" y="72" width="424" height="256" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="576" y="102" class="hd">当前状态</text>
+  <line x1="576" y1="112" x2="960" y2="112" stroke="#1E3A5F"/>
+
+  <text x="576" y="140" class="ts">推力方向角 pitch</text>
+  <text x="960" y="142" text-anchor="end" class="num" font-size="26">58°</text>
+
+  <text x="576" y="172" class="ts">飞行路径角 γ（速度方向）</text>
+  <text x="960" y="174" text-anchor="end" class="mono" font-size="18" font-weight="700" fill="#00D4FF">+15°</text>
+
+  <text x="576" y="204" class="ts">攻角 α = pitch − γ</text>
+  <text x="960" y="206" text-anchor="end" class="mono" font-size="18" font-weight="700" fill="#FF9F43">43°</text>
+  <text x="960" y="224" text-anchor="end" class="tiny">攻角偏大，重力损失偏高</text>
+
+  <line x1="576" y1="240" x2="960" y2="240" stroke="#1E3A5F"/>
+  <text x="576" y="262" class="ts">推力 throttle</text>
+  <text x="960" y="264" text-anchor="end" class="mono" font-size="18" font-weight="700" fill="#FFB800">78%</text>
+  <text x="576" y="284" class="ts">剩余 Δv</text>
+  <text x="960" y="284" text-anchor="end" class="mono" font-size="18" font-weight="700" fill="#FFB800">11.92 km/s</text>
+  <text x="960" y="302" text-anchor="end" class="tiny">随当前构型与已飞行段变化</text>
+
+  <!-- ============ 右下：扇区图例 + 预设 ============ -->
+  <rect x="556" y="344" width="424" height="276" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="576" y="374" class="hd">扇区图例与建议角度</text>
+  <line x1="576" y1="384" x2="960" y2="384" stroke="#1E3A5F"/>
+
+  <!-- 图例：色块 + 文字双重表达 -->
+  <rect x="576" y="400" width="16" height="16" rx="3" fill="#26DE81" fill-opacity="0.32" stroke="#26DE81"/>
+  <text x="600" y="412" class="tl">建议扇区 20–30°</text>
+  <text x="960" y="412" text-anchor="end" class="ts">重力转弯目标段 · 最省燃料</text>
+
+  <rect x="576" y="428" width="16" height="16" rx="3" fill="#FF4757" fill-opacity="0.28" stroke="#FF4757"/>
+  <text x="600" y="440" class="tl">危险弧 &gt; 70°</text>
+  <text x="960" y="440" text-anchor="end" class="ts">攻角过大 · 易坠毁</text>
+
+  <rect x="576" y="456" width="16" height="16" rx="3" fill="#FFB800"/>
+  <text x="600" y="468" class="tl">指针 / 当前值</text>
+  <text x="960" y="468" text-anchor="end" class="ts">琥珀主遥测色</text>
+
+  <line x1="576" y1="488" x2="960" y2="488" stroke="#1E3A5F"/>
+  <text x="576" y="510" class="ts">阶段推荐预设</text>
+
+  <rect x="576" y="522" width="118" height="40" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="635" y="540" text-anchor="middle" class="ts">垂直起飞</text>
+  <text x="635" y="556" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#26DE81">90°</text>
+
+  <rect x="702" y="522" width="118" height="40" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="761" y="540" text-anchor="middle" class="ts">重力转弯</text>
+  <text x="761" y="556" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#26DE81">20–30°</text>
+
+  <rect x="828" y="522" width="132" height="40" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="894" y="540" text-anchor="middle" class="ts">入轨滑行</text>
+  <text x="894" y="556" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#26DE81">0°</text>
+
+  <text x="576" y="588" class="tiny">所有状态区分均「颜色 + 文字」双重表达，不靠颜色单独传达</text>
+  <text x="576" y="606" class="tiny">扇区角度随阶段切换；无障碍通道独立于指针拖拽</text>
+</svg>

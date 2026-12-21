@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="广寒宫任务 — 从火箭拼装到月面软着陆的航天科普互动游戏">
+  <title>广寒宫任务 · CHANGE GONG MISSION</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* <use> 影子树无法被外部 .cfg-* 后代选择器命中；用可继承的自定义属性
+       控制助推器显隐（0/2/4/6/8/10）与三级显隐，默认继承不到时回退 inline。
+       槽位规则：b1–b5 自左向外侧，b6–b10 自右向外侧；
+       2 枚 = b1+b6，4 枚 = +b2,b7，6 枚 = +b3,b8，8 枚 = +b4,b9，10 枚 = +b5,b10。 */
+    .rocket-svg.cfg-0  { --b1-display:none; --b2-display:none; --b3-display:none; --b4-display:none; --b5-display:none;
+                         --b6-display:none; --b7-display:none; --b8-display:none; --b9-display:none; --b10-display:none; }
+    .rocket-svg.cfg-2  { --b2-display:none; --b3-display:none; --b4-display:none; --b5-display:none;
+                         --b7-display:none; --b8-display:none; --b9-display:none; --b10-display:none; }
+    .rocket-svg.cfg-4  { --b3-display:none; --b4-display:none; --b5-display:none;
+                         --b8-display:none; --b9-display:none; --b10-display:none; }
+    .rocket-svg.cfg-6  { --b4-display:none; --b5-display:none; --b9-display:none; --b10-display:none; }
+    .rocket-svg.cfg-8  { --b5-display:none; --b10-display:none; }
+    .rocket-svg.no-s3   { --s3-display:none; --fairing-long-display:inline; --fairing-short-display:none; }
+  </style>
+</head>
+<body>
+<!-- ============================================================
+     内联 SVG 组件库：白色长征系火箭侧视（红色仅国旗/型号点睛）
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="icon-rocket-cz5" viewBox="0 0 300 420">
+      <!-- 助推器 ×10：本体 24 宽 × 130 高，与芯级一级齐平（y=210..340）
+           锥头 y=180..210，喷口 y=340..356。
+           槽位：左侧 x=0/27/54/81/108 → b1..b5；右侧 x=276/249/222/195/168 → b6..b10
+           对称规则：2=b1+b6，4=+b2,b7，6=+b3,b8，8=+b4,b9，10=+b5,b10 -->
+      <g class="booster b1" style="display:var(--b1-display, inline)">
+        <polygon points="12,180 0,210 24,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="0" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="0" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="0,340 24,340 20,356 4,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b2" style="display:var(--b2-display, inline)">
+        <polygon points="39,180 27,210 51,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="27" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="27" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="27,340 51,340 47,356 31,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b3" style="display:var(--b3-display, inline)">
+        <polygon points="66,180 54,210 78,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="54" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="54" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="54,340 78,340 74,356 58,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b4" style="display:var(--b4-display, inline)">
+        <polygon points="93,180 81,210 105,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="81" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="81" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="81,340 105,340 101,356 85,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b5" style="display:var(--b5-display, inline)">
+        <polygon points="120,180 108,210 132,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="108" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="108" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="108,340 132,340 128,356 112,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b6" style="display:var(--b6-display, inline)">
+        <polygon points="288,180 276,210 300,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="276" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="276" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="276,340 300,340 296,356 280,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b7" style="display:var(--b7-display, inline)">
+        <polygon points="261,180 249,210 273,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="249" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="249" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="249,340 273,340 269,356 253,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b8" style="display:var(--b8-display, inline)">
+        <polygon points="234,180 222,210 246,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="222" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="222" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="222,340 246,340 242,356 226,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b9" style="display:var(--b9-display, inline)">
+        <polygon points="207,180 195,210 219,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="195" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="195" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="195,340 219,340 215,356 199,356" fill="#4A5A72"/>
+      </g>
+      <g class="booster b10" style="display:var(--b10-display, inline)">
+        <polygon points="180,180 168,210 192,210" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="168" y="210" width="24" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="168" y="280" width="24" height="4" fill="#4A5A72"/>
+        <polygon points="168,340 192,340 188,356 172,356" fill="#4A5A72"/>
+      </g>
+      <!-- 芯级：整流罩 + 三级 + 二级 + 级间环 + 一级 + 尾段 + 喷口
+           有三级：整流罩短锥（y=8..44），三级 x=139..161 / y=44..104
+           无三级：整流罩延长（y=8..104），三级隐藏 -->
+      <polygon points="150,8 132,44 168,44" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"
+               style="display:var(--fairing-short-display, inline)"/>
+      <polygon points="150,8 132,104 168,104" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"
+               style="display:var(--fairing-long-display, none)"/>
+      <g class="stage3" style="display:var(--s3-display, inline)">
+        <rect x="139" y="44" width="22" height="60" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+        <rect x="139" y="96" width="22" height="3" fill="#4A5A72"/>
+      </g>
+      <rect x="136" y="110" width="28" height="94" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+      <rect x="134" y="204" width="32" height="6" fill="#4A5A72"/>
+      <rect x="132" y="210" width="36" height="130" fill="#FFFFFF" stroke="#9AA8BC" stroke-width="1.2"/>
+      <rect x="132" y="286" width="36" height="4" fill="#4A5A72"/>
+      <rect x="136" y="340" width="28" height="12" fill="#8C95A3"/>
+      <polygon points="138,352 146,352 144,368 140,368" fill="#4A5A72"/>
+      <polygon points="148,352 156,352 154,368 150,368" fill="#4A5A72"/>
+      <polygon points="158,352 166,352 164,368 160,368" fill="#4A5A72"/>
+      <!-- 五星红旗（简化）+ 中国航天 + CZ-5 -->
+      <g transform="translate(138,120)">
+        <rect x="0" y="0" width="18" height="12" fill="#C1121F"/>
+        <circle cx="4.5" cy="4" r="1.8" fill="#F5A623"/>
+        <circle cx="9" cy="2.2" r="0.8" fill="#F5A623"/><circle cx="13.5" cy="4" r="0.8" fill="#F5A623"/>
+        <circle cx="13.5" cy="8" r="0.8" fill="#F5A623"/><circle cx="9" cy="9.8" r="0.8" fill="#F5A623"/>
+      </g>
+      <text x="150" y="152" text-anchor="middle" font-size="8" font-weight="700" fill="#2E4A7A" letter-spacing="0.5">中国航天</text>
+      <text x="150" y="164" text-anchor="middle" font-size="6" fill="#1B6BB5">CASC</text>
+      <text x="150" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#C1121F" letter-spacing="0.6">CZ-5</text>
+    </symbol>
+
+    <!-- 广寒宫月球基地剪影（占位符；美术稿到位后替换本 symbol 的几何） -->
+    <symbol id="icon-base-hab" viewBox="0 0 300 160">
+      <g fill="#E8F0FE" stroke="#8BA3C7" stroke-width="1.2">
+        <rect x="60" y="62" width="180" height="46" rx="4"/>
+        <rect x="96" y="30" width="34" height="32" rx="3"/>
+        <rect x="170" y="30" width="34" height="32" rx="3"/>
+        <rect x="244" y="44" width="20" height="64" rx="3"/>
+        <rect x="36" y="80" width="24" height="28" rx="3"/>
+      </g>
+      <g fill="#00D4FF">
+        <circle cx="104" cy="46" r="3"/><circle cx="178" cy="46" r="3"/><circle cx="254" cy="60" r="3"/>
+      </g>
+      <g stroke="#8BA3C7" stroke-width="1">
+        <line x1="60" y1="108" x2="240" y2="108"/><line x1="96" y1="108" x2="96" y2="126"/><line x1="204" y1="108" x2="204" y2="126"/>
+      </g>
+      <text x="150" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1120" letter-spacing="3">广寒宫</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ==========================================================
+       屏幕 1 · 标题页（Cinematic Void）
+       ========================================================== -->
+  <section id="screen-title" class="screen void-screen is-active" aria-label="标题页">
+    <div class="void-stars" aria-hidden="true"></div>
+    <svg class="hero-moon" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="140" fill="#11131A" stroke="#F0F0FA" stroke-width="0.7" opacity="0.9"/>
+      <circle cx="105" cy="98" r="17" fill="#1B1E27"/><circle cx="190" cy="82" r="11" fill="#1B1E27"/>
+      <circle cx="203" cy="180" r="20" fill="#1B1E27"/><circle cx="118" cy="210" r="9" fill="#1B1E27"/>
+      <circle cx="150" cy="140" r="6" fill="#1B1E27"/>
+    </svg>
+    <svg class="hero-visual" viewBox="0 0 160 420" aria-label="长征五号白色涂装火箭侧视图">
+      <use href="#icon-rocket-cz5"></use>
+    </svg>
+    <span class="hero-orbit-label">CZ-5 / LUNAR TRANSFER VEHICLE</span>
+
+    <header class="void-topbar anim" style="--i:0">
+      <span class="mono">MISSION 01 / LUNAR TRANSFER</span>
+      <button id="btn-mute-title" class="ghost-button ghost-button--sm" type="button" aria-pressed="false">声音 · 开</button>
+    </header>
+
+    <div class="void-content">
+      <p class="eyebrow anim" style="--i:1">CHINA AEROSPACE · INTERACTIVE FLIGHT LAB</p>
+      <h1 class="void-title anim" style="--i:2">广寒宫任务</h1>
+      <p class="void-subtitle anim" style="--i:3">亲手拼一枚长征火箭，把探测器送上月面。</p>
+      <p class="void-desc anim" style="--i:4">从箭体构型、重力转弯到地月转移与软着陆。<br>每一次调整，都会改变它最终的落点。</p>
+      <div class="void-actions anim" style="--i:5">
+        <button id="btn-start" class="ghost-button ghost-button--lg" type="button">开始任务 <span class="arrow">→</span></button>
+      </div>
+      <p class="void-footnote anim" style="--i:6">约 5 分钟 · 无需网络 · 建议 8 岁以上</p>
+    </div>
+    <p id="title-notice" class="dependency-notice" hidden></p>
+  </section>
+
+  <!-- ==========================================================
+       屏幕 2 · 拼装页（深底 + 功能配色）
+       ========================================================== -->
+  <section id="screen-assembly" class="screen assembly-screen" aria-label="火箭拼装页">
+    <header class="sub-topbar">
+      <span class="tag-chip">ASSEMBLY / 01</span>
+      <span class="sub-topbar-title">火箭拼装</span>
+      <button id="btn-mute-assembly" class="text-button" type="button" aria-pressed="false">声音 · 开</button>
+    </header>
+
+    <div class="assembly-grid">
+      <!-- 左：构型选择 -->
+      <div class="panel config-panel">
+        <h2 class="panel-title">构型配置 <span class="panel-title-en">/ VEHICLE CONFIG</span></h2>
+
+        <div class="config-group">
+          <div class="config-label"><span>助推器</span><span class="config-en">BOOSTERS</span></div>
+          <div id="seg-boosters" class="segmented segmented--six" role="group" aria-label="助推器数量">
+            <button type="button" data-value="0">0 枚</button>
+            <button type="button" data-value="2">2 枚</button>
+            <button type="button" data-value="4" class="is-selected">4 枚</button>
+            <button type="button" data-value="6">6 枚</button>
+            <button type="button" data-value="8">8 枚</button>
+            <button type="button" data-value="10">10 枚</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <div class="config-label"><span>一级</span><span class="config-en">STAGE 1</span></div>
+          <div id="seg-s1" class="segmented" role="group" aria-label="一级大小">
+            <button type="button" data-value="S">小</button>
+            <button type="button" data-value="M">中</button>
+            <button type="button" data-value="L" class="is-selected">大</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <div class="config-label"><span>二级</span><span class="config-en">STAGE 2</span></div>
+          <div id="seg-s2" class="segmented" role="group" aria-label="二级大小">
+            <button type="button" data-value="S">小</button>
+            <button type="button" data-value="M">中</button>
+            <button type="button" data-value="L" class="is-selected">大</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <div class="config-label"><span>三级</span><span class="config-en">STAGE 3</span></div>
+          <div id="seg-s3" class="segmented segmented--four" role="group" aria-label="三级大小">
+            <button type="button" data-value="none" class="is-selected">无</button>
+            <button type="button" data-value="S">小</button>
+            <button type="button" data-value="M">中</button>
+            <button type="button" data-value="L">大</button>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <div class="config-label"><span>载荷</span><span class="config-en">PAYLOAD</span></div>
+          <div class="stepper" id="payload-stepper">
+            <button id="payload-minus" class="stepper-btn" type="button" aria-label="减少载荷 0.5 吨">−</button>
+            <output id="payload-value" class="stepper-value" aria-live="polite" aria-label="当前载荷吨位">6.0 t</output>
+            <button id="payload-plus" class="stepper-btn" type="button" aria-label="增加载荷 0.5 吨">+</button>
+          </div>
+          <p class="config-hint">运力是有限的：装得越多，能送的关卡就越少。</p>
+          <p class="config-hint" id="payload-cap-note">载荷上限 12 t —— 超过该关口运力会被 F9 拦下（必定失败）。</p>
+          <p class="config-hint config-hint--lander" id="lander-payload-note">已挂载落月登陆器 —（载入中）</p>
+        </div>
+
+        <div class="config-actions">
+          <button id="btn-recommend" class="outline-button" type="button">推荐配置</button>
+          <button id="btn-formula" class="icon-button" type="button" aria-label="查看公式说明" aria-expanded="false">i</button>
+        </div>
+        <div id="formula-note" class="knowledge-note" hidden>
+          <strong>齐奥尔科夫斯基公式</strong>
+          <p>Δv = Isp · g₀ · ln(m₀ / m_f)。推进剂越多、空壳越轻、发动机越省油，能拿到的速度增量就越大。把用不到的级扔掉，是为了让剩下的油推更轻的箭体。</p>
+        </div>
+      </div>
+
+      <!-- 中：火箭侧视 -->
+      <div class="panel rocket-panel">
+        <div class="rocket-panel-head">
+          <h2 class="panel-title">长征系列 · 侧视图</h2>
+          <span id="rocket-config-label" class="mono muted">4 BOOSTERS / L / L</span>
+        </div>
+        <div id="rocket-stage" class="rocket-stage">
+          <svg id="rocket-assembly" class="rocket-svg cfg-4" viewBox="0 0 160 400" role="img" aria-label="当前构型的长征火箭侧视图">
+            <use href="#icon-rocket-cz5"></use>
+          </svg>
+          <div class="rocket-baseline" aria-hidden="true"></div>
+        </div>
+        <p class="rocket-caption">白色箭体 · 深灰分离环 · 国旗与型号仅作点睛</p>
+      </div>
+
+      <!-- 右：Δv 仪表 -->
+      <div class="panel dv-panel">
+        <h2 class="panel-title">运力预算 <span class="panel-title-en">/ Δv BUDGET</span></h2>
+        <div class="dv-readout">
+          <span id="dv-total" class="dv-total">13.12</span><span class="dv-unit">km/s</span>
+        </div>
+        <p id="dv-verdict" class="dv-verdict is-green">可奔月 √ · 余量 +0.62</p>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-track">
+            <div class="gauge-seg gauge-seg--red"></div>
+            <div class="gauge-seg gauge-seg--yellow"></div>
+            <div class="gauge-seg gauge-seg--green"></div>
+            <div class="gauge-tick gauge-tick--orbit"><span>10.0 入轨</span></div>
+            <div class="gauge-tick gauge-tick--moon"><span>13.1 奔月</span></div>
+            <div id="dv-marker" class="gauge-marker"></div>
+          </div>
+          <div class="gauge-scale mono"><span>0</span><span>14 km/s</span></div>
+        </div>
+
+        <div id="overweight-banner" class="overweight-banner" hidden role="alert"></div>
+
+        <h3 class="dv-subtitle">三档运力 <span class="dv-subtitle-en">/ CAPACITY</span></h3>
+        <div class="capacity-matrix" id="capacity-matrix">
+          <div class="capacity-cell" id="cap-leo">
+            <span class="capacity-name">环地轨道<i>LEO</i></span>
+            <b class="capacity-value" id="cap-leo-value">—</b>
+            <span class="capacity-status" id="cap-leo-status">—</span>
+          </div>
+          <div class="capacity-cell" id="cap-tli">
+            <span class="capacity-name">地月转移<i>TLI</i></span>
+            <b class="capacity-value" id="cap-tli-value">—</b>
+            <span class="capacity-status" id="cap-tli-status">—</span>
+          </div>
+          <div class="capacity-cell" id="cap-loi">
+            <span class="capacity-name">登月舱段<i>LANDER</i></span>
+            <b class="capacity-value" id="cap-loi-value">—</b>
+            <span class="capacity-status" id="cap-loi-status">—</span>
+          </div>
+        </div>
+        <p class="dv-hint">口径：前两档是<b>火箭</b>的 Δv 账本（入轨 10.0 / 地月转移 13.1 km/s）；第三档是<b>登月舱</b>自带推进（LOI 0.9 + 着陆 1.9 = 2.8 km/s），与载荷无关。运力读数按<b>账本口径</b>；实飞够不够点 TLI 看下方判定（参考飞法实跑 + 运行时霍曼解）。</p>
+
+        <div class="dv-breakdown">
+          <div><span>助推器段</span><b id="dv-b1" class="mono">1.27</b></div>
+          <div><span>一级</span><b id="dv-b2" class="mono">3.95</b></div>
+          <div><span>二级</span><b id="dv-b3" class="mono">7.91</b></div>
+          <div><span>三级</span><b id="dv-b4" class="mono">0.00</b></div>
+          <div><span>起飞质量</span><b id="dv-mass" class="mono">572 t</b></div>
+          <div><span>起飞推重比</span><b id="dv-twr" class="mono">2.35</b></div>
+        </div>
+        <p id="optimal-note" class="optimal-note" hidden></p>
+        <p class="dv-hint">红 &lt; 10.0 入轨失败　黄 10.0–13.1 仅入轨　绿 ≥ 13.1 可奔月</p>
+      </div>
+    </div>
+
+    <footer class="assembly-footer">
+      <p id="assembly-notice" class="dependency-notice" hidden></p>
+      <button id="btn-launch" class="solid-button" type="button">开始发射 <span class="arrow">→</span></button>
+    </footer>
+  </section>
+
+  <!-- ==========================================================
+       屏幕 3 · 飞行页（Mission Control 大屏）
+       ========================================================== -->
+  <section id="screen-flight" class="screen flight-screen wizard-mode" aria-label="飞行控制页">
+    <header class="mc-topbar">
+      <span class="mc-brand">广寒宫任务</span>
+      <span class="mc-heading">飞行控制 / MISSION CONTROL</span>
+      <!-- T3-P8：专业模式总开关（两种模式都可见，默认关） -->
+      <button id="btn-pro-mode" class="mc-button simple-mini" type="button" aria-pressed="false">专业模式 · 关</button>
+
+      <!-- 大众化四阶段步进条：发射 → 入轨 → 奔月 → 着陆，只点亮当前阶段（专业模式专属） -->
+      <div id="simple-steps" class="simple-steps pro-only" aria-label="任务阶段">
+        <span class="simple-step is-current" data-stage="launch"><i class="simple-dot"></i>发射</span>
+        <span class="simple-step-arrow" aria-hidden="true">→</span>
+        <span class="simple-step" data-stage="orbit"><i class="simple-dot"></i>入轨</span>
+        <span class="simple-step-arrow" aria-hidden="true">→</span>
+        <span class="simple-step" data-stage="moon"><i class="simple-dot"></i>奔月</span>
+        <span class="simple-step-arrow" aria-hidden="true">→</span>
+        <span class="simple-step" data-stage="landing"><i class="simple-dot"></i>着陆</span>
+      </div>
+
+      <!-- 时间倍速：沿用 #time-buttons 的 data-scale 绑定，从旧控制区移到这里 -->
+      <div id="time-buttons" class="mc-button-row mc-button-row--three simple-speed pro-only" aria-label="时间倍速">
+        <button class="mc-button is-active" type="button" data-scale="1">1×</button>
+        <button class="mc-button" type="button" data-scale="2">2×</button>
+        <button class="mc-button" type="button" data-scale="4">4×</button>
+      </div>
+      <div class="simple-top-actions pro-only">
+        <button id="btn-pause" class="mc-button simple-mini" type="button" aria-pressed="false">暂停</button>
+        <button id="btn-retry" class="mc-button simple-mini" type="button">重试</button>
+      </div>
+
+      <!-- 原五点阶段条保留（渲染函数仍在用），在简化界面里隐藏 -->
+      <div id="phase-dots" class="phase-dots pro-only" aria-label="任务阶段进度" hidden>
+        <span class="dot" data-step="1">1</span><span class="dot" data-step="2">2</span>
+        <span class="dot" data-step="3">3</span><span class="dot" data-step="4">4</span>
+        <span class="dot" data-step="5">5</span>
+      </div>
+      <div class="mc-top-actions pro-only">
+        <button id="btn-view" class="mc-tab is-active" type="button">驾驶舱</button>
+        <button id="btn-view-map" class="mc-tab" type="button">星图 <kbd>M</kbd></button>
+        <button id="btn-mute-flight" class="mc-tab mc-tab--icon" type="button" aria-pressed="false">♪</button>
+      </div>
+    </header>
+
+    <!-- 大众化：下一步做什么（每阶段一句话，语义用文字，不靠颜色单独传达） -->
+    <div id="next-step-hint" class="next-step-hint pro-only" aria-live="polite">
+      <strong id="next-step-title">下一步：点火起飞！</strong>
+      <span id="next-step-sub">按下面的红色大按钮就行 —— 其他按钮现在都不用管</span>
+    </div>
+
+    <!-- 大众化：三大仪表横排（大号等宽数字） -->
+    <div class="simple-gauges" aria-label="关键读数">
+      <div class="simple-gauge">
+        <span class="simple-gauge-label">速度</span>
+        <div class="simple-gauge-line"><b id="simple-speed" class="mono">0</b><small id="simple-speed-unit">m/s</small></div>
+      </div>
+      <div class="simple-gauge">
+        <span class="simple-gauge-label">高度</span>
+        <div class="simple-gauge-line"><b id="simple-alt" class="mono">0</b><small>km</small></div>
+      </div>
+      <div class="simple-gauge simple-gauge--fuel">
+        <span class="simple-gauge-label">燃油</span>
+        <div class="simple-fuel-track"><div id="simple-fuel-fill" class="simple-fuel-fill"></div></div>
+        <b id="simple-fuel" class="mono">100%</b>
+      </div>
+    </div>
+
+    <!-- ===== T3-P8 三阶段向导：默认只显示当前该做的一件事 ===== -->
+    <div id="wizard-card" class="wizard-card wizard-only">
+      <span id="wizard-step-kicker" class="wizard-kicker">第 1 步 / 共 3 步</span>
+      <h2 id="wizard-step-title" class="wizard-title">第 1 步 · 送上去</h2>
+      <div id="wizard-advice-box" class="wizard-advice-box wizard-only" aria-live="polite">
+        <p id="wizard-advice" class="wizard-advice">按住红色大按钮点火，火箭就往上飞。角度先朝天，速度到 2500 以后慢慢往水平扳。</p>
+        <p id="wizard-advice-extra" class="wizard-advice-extra" hidden></p>
+        <p id="wizard-advice-angle" class="wizard-advice-angle" hidden></p>
+      </div>
+
+      <!-- A1 轨道体检（只读既有物理信号，第 1 步显示） -->
+      <div id="wizard-orbit-check" class="wizard-orbit-check wizard-only" aria-label="轨道体检">
+        <div id="wizard-check-peri" class="wizard-check-row">近地点 —　○ 还在爬升</div>
+        <div id="wizard-check-gamma" class="wizard-check-row">飞行路径角 —　○ 还在往上冲</div>
+        <div id="wizard-check-vcirc" class="wizard-check-row">速度 —　○ 再飞一会</div>
+      </div>
+
+      <!-- A4 下降率目标带（第 3 步 landing 显示） -->
+      <div id="wizard-descent-band" class="wizard-descent-band wizard-only" hidden>
+        <b id="wizard-descent-target" class="wizard-descent-target">现在目标：每秒降 — 米，稳住就稳稳落地。</b>
+        <div class="wizard-descent-track">
+          <div class="wizard-descent-green" aria-hidden="true"></div>
+          <div id="wizard-descent-needle" class="wizard-descent-needle" aria-hidden="true"></div>
+        </div>
+        <div class="wizard-descent-scale"><span>0</span><span>2 米每秒 · 绿区</span><span>25</span></div>
+        <p id="wizard-descent-now" class="wizard-descent-now">当前下降率 —</p>
+      </div>
+
+      <button id="wizard-primary" class="wizard-primary" type="button">按住这里 · 点火</button>
+      <p id="wizard-primary-sub" class="wizard-primary-sub">按住 1 秒才生效 · 不用管其他按钮</p>
+
+      <!-- A5 词汇表（挂载点：策划文案已定稿，默认收起） -->
+      <details id="wizard-glossary" class="wizard-glossary wizard-only">
+        <summary>这些词啥意思？</summary>
+        <dl>
+          <dt>γ / 飞行路径角</dt><dd>火箭往上爬还是平着飞的角度</dd>
+          <dt>近地点 / periAlt</dt><dd>轨道最低处离地面多高埋地下就不算数</dd>
+          <dt>走廊</dt><dd>去月球要走的那条宽路偏出去就错过</dd>
+          <dt>霍曼 / TLI 窗口</dt><dd>飞向月球最省油的那一下点火时机</dd>
+          <dt>圆轨速度</dt><dd>刚好绕住地球不掉下来的速度</dd>
+          <dt>下降率</dt><dd>每秒往下掉多少米越慢越安全</dd>
+        </dl>
+      </details>
+    </div>
+
+    <div id="wizard-controls" class="wizard-controls wizard-only" aria-label="自己调角度与推力">
+      <div class="wizard-control">
+        <div class="wizard-control-head"><label for="wizard-angle">角度</label><b id="wizard-angle-value" class="mono">90°</b></div>
+        <input id="wizard-angle" class="wizard-range" type="range" min="0" max="90" step="1" value="90"
+               aria-label="调整推力方向角（自己拖）">
+        <p id="wizard-angle-hint" class="wizard-hint">建议：朝天（约 90°）· 自己拖</p>
+      </div>
+      <div class="wizard-control">
+        <div class="wizard-control-head"><span>推力</span><b id="wizard-thrust-value" class="mono">0%</b></div>
+        <div class="wizard-thrust-row">
+          <button id="wizard-thrust-minus" class="wizard-round" type="button" aria-label="推力减小 10%">−</button>
+          <input id="wizard-thrust-range" class="wizard-range" type="range" min="0" max="100" step="5" value="0"
+                 aria-label="推力大小">
+          <button id="wizard-thrust-plus" class="wizard-round" type="button" aria-label="推力增大 10%">＋</button>
+        </div>
+      </div>
+      <button id="wizard-apply-angle" class="wizard-apply" type="button">一键套用推荐角度</button>
+    </div>
+
+    <div id="phase-banner" class="phase-banner pro-only" aria-live="polite">上升段 · ASCENT</div>
+
+    <div id="level-track" class="level-track pro-only" aria-label="三关卡进度">
+      <div class="level-node" data-level="1">
+        <span class="level-dot" aria-hidden="true">①</span>
+        <span class="level-name">环地轨道</span>
+        <span class="level-en">LEO · 火箭 Δv ≥ 10.0</span>
+        <span class="level-state" id="level-state-1">○ 未开始</span>
+      </div>
+      <span class="level-link" aria-hidden="true"></span>
+      <div class="level-node" data-level="2">
+        <span class="level-dot" aria-hidden="true">②</span>
+        <span class="level-name">地月转移</span>
+        <span class="level-en">TRANS-LUNAR · 火箭 Δv ≥ 13.1</span>
+        <span class="level-state" id="level-state-2">○ 未开始</span>
+      </div>
+      <span class="level-link" aria-hidden="true"></span>
+      <div class="level-node" data-level="3">
+        <span class="level-dot" aria-hidden="true">③</span>
+        <span class="level-name">绕月落月</span>
+        <span class="level-en">LUNAR · 登月舱池 2.8 km/s</span>
+        <span class="level-state" id="level-state-3">○ 未开始</span>
+      </div>
+    </div>
+
+    <div id="corridor-banner" class="corridor-banner pro-only" hidden aria-live="polite"></div>
+    <!-- 裁定 m7：TLI 燃烧期实时走廊反馈（偏移 / 远地点 / 还差多少 Δv / 建议油门） -->
+    <div id="corridor-live" class="corridor-live pro-only" hidden aria-live="polite">
+      <div class="corridor-live-head">
+        <span>TLI 走廊实时反馈</span>
+        <b id="corridor-live-value" class="mono">—</b>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="corridor-live-fill"></div></div>
+      <p class="prog-foot" id="corridor-live-foot">燃烧中实时反解转移轨道（轨道要素由物理内核核算）</p>
+    </div>
+    <p id="warp-note" class="warp-note pro-only" hidden>滑行段：航程时间已压缩 ×10000（真实航程约 5 天）</p>
+
+    <div class="mc-grid pro-only">
+      <!-- 左：控制区 -->
+      <div class="mc-panel mc-controls">
+        <h2 class="mc-panel-title">调方向 <span class="mc-panel-en">/ DIRECTION</span></h2>
+
+        <div class="mc-field">
+          <div class="mc-field-head"><label for="pitch-range">推力方向角</label><output id="pitch-value" class="mc-num">90°</output></div>
+          <div class="dial-wrap">
+            <canvas id="dial-pitch" class="dial-canvas" width="220" height="220"
+                    role="slider" aria-label="推力方向角圆盘（可拖动指针）"
+                    aria-valuemin="0" aria-valuemax="90" aria-valuenow="90" aria-valuetext="90 度"></canvas>
+            <input id="pitch-range" class="mc-range mc-range--a11y" type="range" min="0" max="90" step="1" value="90"
+                   aria-label="推力方向角（键盘与无障碍通道）">
+          </div>
+          <div class="dial-legend">
+            <span><i class="lg-suggest"></i>建议扇区 <b id="dial-suggest">重力转弯 20–30°</b></span>
+            <span><i class="lg-danger"></i>危险 &gt;70°</span>
+            <span><i class="lg-needle"></i>指针 = 当前角度</span>
+          </div>
+          <div class="mc-range-foot"><span>0° 水平</span><span>45°</span><span>90° 垂直</span></div>
+        </div>
+
+        <button id="btn-apply-angle" class="mc-button mc-button--wide simple-apply-angle" type="button">一键套用推荐角度</button>
+        <p class="mc-micro">到奔月阶段会自动转到水平方向，不用自己算。</p>
+
+        <!-- 专业参数不删除，收进「详情」默认折叠 -->
+        <details class="mc-details" id="flight-details">
+          <summary>详情 / 专业参数（默认收起）</summary>
+          <div class="mc-field">
+            <div class="mc-field-head"><label for="throttle-range">推力 throttle</label><output id="throttle-value" class="mc-num">0%</output></div>
+            <input id="throttle-range" class="mc-range" type="range" min="0" max="100" step="5" value="0">
+            <div class="mc-range-foot"><span>0% 关机</span><span>100% 全推力</span></div>
+          </div>
+          <div class="mc-divider"></div>
+          <div class="mc-stage-actions">
+            <button id="btn-autopilot" class="mc-button mc-button--wide" type="button">参考转弯 · 关闭</button>
+            <button id="btn-context" class="mc-button mc-button--primary mc-button--wide" type="button" disabled>等待窗口</button>
+            <button id="btn-auto-brake" class="mc-button mc-button--wide" type="button" hidden>着陆辅助 · 关闭</button>
+            <p id="context-hint" class="mc-micro">起飞后 0–6 秒保持 90°，随后按参考程序压低角度。</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 中：画布 -->
+      <div class="mc-view">
+        <canvas id="canvas-flight" aria-label="飞行轨迹画布：实线为实际航迹，虚线为预判航迹"></canvas>
+        <div class="view-legend" aria-hidden="true">
+          <span><i class="legend-solid"></i>实际航迹 · 实线</span>
+          <span><i class="legend-dashed"></i>预判航迹 · 虚线</span>
+        </div>
+        <div id="pred-badge" class="pred-badge">预判：○ 计算中</div>
+        <div id="pred-detail" class="pred-detail">锁定当前 pitch / throttle · 窗口 300 s</div>
+      </div>
+
+      <!-- 右：遥测 -->
+      <div class="mc-panel mc-telemetry">
+        <h2 class="mc-panel-title">飞行详情 <span class="mc-panel-en">/ TELEMETRY</span></h2>
+        <!-- 专业遥测不删除，收进「详情」默认折叠；大众化读数见顶部三大仪表 -->
+        <details class="mc-details" id="telemetry-details">
+          <summary>详情 / 专业遥测（默认收起）</summary>
+        <div class="telemetry-row"><span>当前速度</span><b><span id="hud-speed" class="mc-num">0.00</span><small> km/s</small></b></div>
+        <div class="telemetry-row"><span>距地高度</span><b><span id="hud-alt" class="mc-num">0.0</span><small> km</small></b></div>
+        <div class="telemetry-row"><span>剩余 Δv（当前池）</span><b><span id="hud-dv" class="mc-num">13.12</span><small> km/s</small></b></div>
+        <div class="telemetry-row"><span>飞行路径角 γ</span><b><span id="hud-gamma" class="mc-num">+90</span><small>°</small></b></div>
+        <div class="telemetry-row"><span>攻角 α = pitch − γ</span><b><span id="hud-alpha" class="mc-num">0</span><small>°</small></b></div>
+        <div class="telemetry-row"><span>当前级 / 任务时间</span><b class="mc-num-small"><span id="hud-stage">助推器</span> · T+<span id="hud-t">0</span>s</b></div>
+
+        <div class="mc-divider"></div>
+        <h3 class="mc-subtitle">进度条 <span class="mc-muted">/ PROGRESS</span></h3>
+        <div class="prog-block">
+          <div class="prog-head"><span>燃料</span><b id="fuel-readout" class="mono">0.00 / 0.00 km/s</b></div>
+          <div class="prog-track" id="fuel-track">
+            <div class="prog-fill" id="fuel-fill"></div>
+            <div class="prog-need" id="fuel-need" hidden></div>
+          </div>
+          <p class="prog-foot" id="fuel-foot">Δv 池剩余 / 总预算</p>
+        </div>
+        <div class="prog-block">
+          <div class="prog-head"><span>速度</span><b id="speed-readout" class="mono">0.00 km/s（目标 0.00）</b></div>
+          <div class="prog-track" id="speed-track">
+            <div class="prog-fill" id="speed-fill"></div>
+            <div class="prog-target" id="speed-target"></div>
+          </div>
+          <p class="prog-foot" id="speed-foot">当前速度 / 本段目标速度</p>
+        </div>
+
+        <div class="mc-divider"></div>
+        <div class="status-lights">
+          <span class="lamp is-green"><i></i>GNC GO</span>
+          <span id="lamp-engine" class="lamp"><i></i>ENG IDLE</span>
+          <span id="lamp-fuel" class="lamp is-green"><i></i>FUEL GO</span>
+        </div>
+        </details>
+
+        <!-- 星图专属性能面板（驾驶舱隐藏） -->
+        <div id="perf-panel" class="perf-panel" hidden>
+          <div class="mc-divider"></div>
+          <h3 class="mc-subtitle">性能面板 <span class="mc-muted">/ PERF</span></h3>
+          <div class="telemetry-row"><span>剩余 Δv</span><b><span id="perf-dv" class="mc-num-small">13.12</span><small> km/s</small></b></div>
+          <div class="telemetry-row"><span>当前 TWR</span><b id="perf-twr" class="mc-num-small">2.35</b></div>
+          <div class="telemetry-row"><span>Isp 比冲</span><b><span id="perf-isp" class="mc-num-small">300</span><small> s</small></b></div>
+          <div class="telemetry-row"><span>近地点高度</span><b><span id="perf-peri" class="mc-num-small">—</span><small> km</small></b></div>
+          <div class="telemetry-row"><span>远地点高度</span><b><span id="perf-apo" class="mc-num-small">—</span><small> km</small></b></div>
+          <div class="telemetry-row"><span>点火窗口</span><b id="perf-window" class="mc-num-small">—</b></div>
+        </div>
+
+        <div class="mc-divider"></div>
+        <p class="mc-micro">× 坠毁　○ 燃料耗尽　↑ 逃逸　√ 入轨　○ 未定</p>
+      </div>
+    </div>
+
+    <!-- 大众化的操作带：所有操作收进同一界面。灰按钮 = 现在不用管，绿按钮 = 一键智能 -->
+    <div id="simple-actions" class="simple-actions pro-only" aria-label="飞行操作">
+      <div class="simple-actions-head">
+        <b>就按这些</b>
+        <span>亮着的按钮照做就行 —— 灰色的现在不用管，绿色的一键帮你设好</span>
+      </div>
+      <div class="simple-actions-row">
+        <!-- ① 点火 / 关机（危险操作：长按 ≥600ms 确认） -->
+        <div class="simple-btn-unit">
+          <button id="btn-ignite" class="simple-btn simple-btn--fire" type="button">
+            <svg class="simple-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2 C17 8 17 14 12 22 C7 14 7 8 12 2 Z" fill="#FFB800"/>
+              <path d="M12 8 C15 12 15 16 12 20 C9 16 9 12 12 8 Z" fill="#FFF2CC"/>
+            </svg>
+            <span id="ignite-label" class="simple-btn-label">点火</span>
+            <small id="ignite-sub">再按一次 = 关机（长按确认）</small>
+          </button>
+          <button id="btn-shutdown" class="simple-btn-off" type="button">关机</button>
+        </div>
+
+        <!-- ② 推力 − / ＋ 档 + 滑杆 -->
+        <div class="simple-btn simple-btn--thrust">
+          <div class="simple-thrust-head"><span>推力</span><b id="simple-throttle-value" class="mono">0%</b></div>
+          <div class="simple-thrust-row">
+            <button id="btn-throttle-minus" class="simple-round" type="button" aria-label="推力减小 10%">−</button>
+            <input id="throttle-range-simple" class="simple-thrust-range" type="range" min="0" max="100" step="5" value="0" aria-label="推力">
+            <button id="btn-throttle-plus" class="simple-round" type="button" aria-label="推力增大 10%">＋</button>
+          </div>
+          <small>− / ＋ 每次 10%</small>
+        </div>
+
+        <!-- ③ 刹车（灰置 + 锁形图标，长按确认，环月后点亮） -->
+        <button id="btn-retro" class="simple-btn simple-btn--locked" type="button" aria-pressed="false" disabled>
+          <svg class="simple-btn-icon simple-lock" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 10 V7 a4 4 0 0 1 8 0 V10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/>
+          </svg>
+          <span class="simple-btn-label">刹车</span>
+          <small id="brake-sub">长按确认 · 环月后点亮</small>
+        </button>
+
+        <!-- ④ 分离着陆器（灰置 + 锁，环月后可用） -->
+        <button id="btn-release" class="simple-btn simple-btn--locked" type="button" disabled>
+          <svg class="simple-btn-icon simple-lock" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="10" height="7" rx="1.5" fill="currentColor"/>
+            <rect x="5" y="13" width="6" height="6" rx="1.5" fill="currentColor"/>
+            <line x1="14" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="2"/>
+            <polygon points="20,8 24,11 20,14" fill="currentColor"/>
+          </svg>
+          <span id="release-label" class="simple-btn-label">分离着陆器</span>
+          <small id="release-sub">环月后可用</small>
+        </button>
+
+        <!-- ⑤ 一键智能 -->
+        <button id="btn-smart" class="simple-btn simple-btn--smart" type="button">
+          <svg class="simple-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="9" y1="19" x2="15" y2="19" stroke="currentColor" stroke-width="2"/>
+            <line x1="12" y1="2" x2="12" y2="4" stroke="currentColor" stroke-width="2"/>
+            <line x1="3" y1="10" x2="5" y2="10" stroke="currentColor" stroke-width="2"/>
+            <line x1="19" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span class="simple-btn-label">一键智能</span>
+          <small>自动帮你开好火箭</small>
+        </button>
+      </div>
+    </div>
+
+    <footer class="mc-footer pro-only">
+      <span id="dv-identity" class="mono">实飞已花 0.00 / 预判再花 0.00 / 预判后剩余 0.00 km/s</span>
+      <span class="mc-micro">实线=已飞过 · 虚线=锁定当前控制的预判，来自 predict() 的采样</span>
+    </footer>
+  </section>
+
+  <!-- ==========================================================
+       屏幕 4 · 结算页（Cinematic Void）
+       ========================================================== -->
+  <section id="screen-result" class="screen void-screen result-screen" aria-label="任务结算页">
+    <div class="void-stars" aria-hidden="true"></div>
+    <header class="void-topbar anim" style="--i:0">
+      <span class="mono">MISSION REPORT / 广寒宫任务</span>
+    </header>
+    <div class="void-content result-content">
+      <p class="eyebrow anim" style="--i:1">FLIGHT REPORT · 01</p>
+      <svg class="base-hab anim" style="--i:1" viewBox="0 0 300 160" role="img" aria-label="广寒宫月球基地剪影">
+        <use href="#icon-base-hab"></use>
+      </svg>
+      <h2 id="result-title" class="void-title anim" style="--i:2">任务完成</h2>
+      <p id="result-sub" class="void-subtitle anim" style="--i:3">探测器已在月面软着陆。</p>
+      <div class="result-data anim" style="--i:4">
+        <div><span>构型 / CONFIG</span><b id="result-config" class="mono">4 / L / L</b></div>
+        <div><span>总 Δv</span><b id="result-dv" class="mono">13.12 km/s</b></div>
+        <div><span>送达载荷 / PAYLOAD</span><b id="result-payload" class="mono">6.0 t</b></div>
+        <div><span>含登月舱总载荷</span><b id="result-payload-total" class="mono">—</b></div>
+        <div><span>起飞总质量 / MASS</span><b id="result-mass" class="mono">572 t</b></div>
+        <div><span>最轻可行方案 / OPTIMAL</span><b id="result-optimal" class="mono">—</b></div>
+        <div><span>质量差值 / DELTA</span><b id="result-delta" class="mono">—</b></div>
+        <div><span>火箭用量（入轨+TLI）</span><b id="result-rocket" class="mono">0.00 km/s</b></div>
+        <div><span>探测器 LOI 用量</span><b id="result-loi" class="mono">0.00 km/s</b></div>
+        <div><span>探测器着陆用量</span><b id="result-lander" class="mono">0.00 km/s</b></div>
+        <div><span>飞行用时</span><b id="result-time" class="mono">T+0 s</b></div>
+        <div><span>探测器剩余 Δv</span><b id="result-left" class="mono">0.00 km/s</b></div>
+      </div>
+      <div class="level-report anim" style="--i:5">
+        <h3 class="level-report-title">三关口评级 <span class="mc-muted">/ GATE REPORT</span></h3>
+        <div class="level-report-row">
+          <span class="gate-name">L1 入轨 <i>ASCENT TO ORBIT</i></span>
+          <span class="gate-metric" id="gate-metric-1">—</span>
+          <span class="gate-stars" id="gate-stars-1">—</span>
+        </div>
+        <div class="level-report-row">
+          <span class="gate-name">L2 地月转移 <i>TRANS-LUNAR</i></span>
+          <span class="gate-metric" id="gate-metric-2">—</span>
+          <span class="gate-stars" id="gate-stars-2">—</span>
+        </div>
+        <div class="level-report-row">
+          <span class="gate-name">L3 绕月落月 <i>LUNAR CAPTURE &amp; LANDING</i></span>
+          <span class="gate-metric" id="gate-metric-3">—</span>
+          <span class="gate-stars" id="gate-stars-3">—</span>
+        </div>
+        <div class="grade-box">
+          <span class="grade-label">综合评级</span>
+          <b class="grade-letter" id="result-grade">—</b>
+          <span class="grade-text" id="result-grade-text">—</span>
+        </div>
+      </div>
+      <p id="result-detail" class="void-desc anim" style="--i:6"></p>
+      <div class="void-actions anim" style="--i:7">
+        <button id="btn-result-retry" class="ghost-button ghost-button--lg" type="button">再飞一次</button>
+        <button id="btn-result-assembly" class="ghost-button ghost-button--lg" type="button">返回拼装</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       覆盖层 · 失败诊断卡（口语三段式）
+       ========================================================== -->
+  <div id="overlay-failure" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="failure-quote">
+    <div class="failure-card">
+      <div class="failure-head">
+        <span id="failure-code" class="tag-chip">F4</span>
+        <div>
+          <h2 id="failure-title">燃料耗尽 · 亚轨道落回</h2>
+          <p id="failure-quote">「就差一口气，油先没了」</p>
+        </div>
+      </div>
+      <div class="failure-body">
+        <div class="failure-steps">
+          <section class="failure-step"><span class="step-no">01</span><div><h3>发生了什么</h3><p id="failure-1"></p></div></section>
+          <section class="failure-step"><span class="step-no">02</span><div><h3>为什么</h3><p id="failure-2"></p></div></section>
+          <section class="failure-step"><span class="step-no">03</span><div><h3>下次怎么改</h3><p id="failure-3"></p></div></section>
+        </div>
+        <aside class="failure-side">
+          <h3>数据证据（当时）</h3>
+          <div id="failure-evidence" class="failure-evidence"></div>
+          <div class="failure-buttons">
+            <button id="btn-failure-advice" class="ghost-button" type="button">一键应用建议</button>
+            <button id="btn-failure-retry" class="ghost-button" type="button">再飞一次</button>
+            <button id="btn-failure-replay" class="ghost-button ghost-button--sm" type="button">回看最后 15 秒</button>
+            <button id="btn-failure-assembly" class="ghost-button ghost-button--sm" type="button">返回拼装</button>
+          </div>
+          <div id="replay-box" class="replay-box" hidden>
+            <canvas id="replay-canvas" aria-label="失败前最后 15 秒的航迹回放"></canvas>
+            <p class="mc-micro">读取本局历史采样，不重新计算物理。</p>
+          </div>
+          <p class="failure-encourage">每次失败都在教你 ——<br>再飞一次，你会更懂它。</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden aria-live="polite"></div>
+</div>
+
+<script src="physics.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

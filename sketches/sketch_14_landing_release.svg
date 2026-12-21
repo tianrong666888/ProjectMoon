@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="登月舱分离动作分解草图：环月轨道主火箭与登月舱分离三步骤、动力下降段与下降率仪表，登月舱干重2.0推进剂3.4总重5.4吨">
+  <defs>
+    <linearGradient id="bg14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="moon14" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#D6DEE8"/><stop offset="0.6" stop-color="#B8BEC7"/><stop offset="1" stop-color="#8C95A3"/>
+    </radialGradient>
+    <linearGradient id="flame14" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB800"/><stop offset="0.5" stop-color="#FF8A3D"/><stop offset="1" stop-color="#FF4757" stop-opacity="0.3"/>
+    </linearGradient>
+    <pattern id="grid14" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;fill:#FFB800}
+      .mono{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg14)"/>
+  <rect width="1000" height="640" fill="url(#grid14)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">绕月落月 · 释放登月舱</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">阶段 5 / 5　·　动作分解</text>
+
+  <!-- ============ 上部：三步骤动作分解 ============ -->
+  <rect x="20" y="72" width="960" height="252" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="102" class="hd">分离动作分解</text>
+  <text x="960" y="102" text-anchor="end" class="tiny">主火箭留在环月轨道 · 登月舱独立下降</text>
+  <line x1="40" y1="112" x2="960" y2="112" stroke="#1E3A5F"/>
+
+  <!-- 步骤 1：合拢 -->
+  <rect x="40" y="126" width="288" height="182" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="56" y="148" font-size="12" fill="#8BA3C7">步骤 1</text>
+  <text x="56" y="166" class="tl" font-weight="700">合拢待命</text>
+  <text x="312" y="148" text-anchor="end" class="tiny">环月轨道 100 km</text>
+  <!-- 火箭 + 登陆器贴合 -->
+  <g transform="translate(184,196)">
+    <rect x="-20" y="0" width="40" height="52" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="0,-16 -20,0 20,0" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="-14" y="52" width="28" height="12" fill="#8C95A3"/>
+    <rect x="-11" y="64" width="8" height="8" fill="#4A5A72"/>
+    <rect x="3" y="64" width="8" height="8" fill="#4A5A72"/>
+    <!-- 登月舱：贴在芯级侧面 -->
+    <rect x="24" y="6" width="18" height="26" fill="#8BA3C7" stroke="#4A6080" stroke-width="1"/>
+    <rect x="42" y="10" width="8" height="8" fill="#00D4FF"/>
+  </g>
+  <text x="56" y="290" class="ts">登月舱夹在芯级外侧</text>
+  <text x="56" y="302" class="tiny">弹簧推杆锁定，未解锁</text>
+
+  <!-- 箭头 1 -->
+  <path d="M336 216 L362 216" stroke="#FFB800" stroke-width="2"/>
+  <polygon points="362,216 354,212 354,220" fill="#FFB800"/>
+
+  <!-- 步骤 2：解锁分离 -->
+  <rect x="372" y="126" width="288" height="182" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="388" y="148" font-size="12" fill="#8BA3C7">步骤 2</text>
+  <text x="388" y="166" class="tl" font-weight="700">解锁 · 反冲分离</text>
+  <text x="644" y="148" text-anchor="end" class="tiny">推杆弹出</text>
+  <g transform="translate(516,196)">
+    <rect x="-20" y="0" width="40" height="52" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="0,-16 -20,0 20,0" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="-14" y="52" width="28" height="12" fill="#8C95A3"/>
+    <rect x="-11" y="64" width="8" height="8" fill="#4A5A72"/>
+    <rect x="3" y="64" width="8" height="8" fill="#4A5A72"/>
+    <!-- 登月舱已移出，带小反推 -->
+    <rect x="30" y="6" width="18" height="26" fill="#8BA3C7" stroke="#4A6080" stroke-width="1"/>
+    <rect x="48" y="10" width="8" height="8" fill="#00D4FF"/>
+    <polygon points="39,32 39,42 44,32 49,42 49,32" fill="#FFB800"/>
+  </g>
+  <text x="388" y="290" class="ts">推杆弹出 · 登月舱外移</text>
+  <text x="388" y="302" class="tiny">主火箭不跟随，保持环月轨道</text>
+
+  <!-- 箭头 2 -->
+  <path d="M668 216 L694 216" stroke="#FFB800" stroke-width="2"/>
+  <polygon points="694,216 686,212 686,220" fill="#FFB800"/>
+
+  <!-- 步骤 3：独立下降 -->
+  <rect x="704" y="126" width="276" height="182" rx="4" fill="#0F172A" stroke="#26DE81"/>
+  <text x="720" y="148" font-size="12" fill="#26DE81">步骤 3</text>
+  <text x="720" y="166" class="tl" font-weight="700" fill="#26DE81">独立动力下降</text>
+  <text x="964" y="148" text-anchor="end" class="tiny">登陆器接管</text>
+  <g transform="translate(842,192)">
+    <!-- 登陆器放大 -->
+    <rect x="-11" y="0" width="22" height="32" fill="#8BA3C7" stroke="#4A6080" stroke-width="1"/>
+    <rect x="11" y="5" width="10" height="10" fill="#00D4FF"/>
+    <polygon points="-4,32 4,32 2,40 -2,40" fill="#4A5A72"/>
+    <polygon points="0,40 -6,58 6,58" fill="url(#flame14)"/>
+    <line x1="-11" y1="22" x2="-19" y2="44" stroke="#8BA3C7" stroke-width="2"/>
+    <line x1="11" y1="22" x2="19" y2="44" stroke="#8BA3C7" stroke-width="2"/>
+    <line x1="-19" y1="44" x2="-24" y2="44" stroke="#8BA3C7" stroke-width="2.5"/>
+    <line x1="19" y1="44" x2="24" y2="44" stroke="#8BA3C7" stroke-width="2.5"/>
+  </g>
+  <text x="720" y="290" fill="#26DE81">登月舱自带推进池：0.9 + 1.9</text>
+  <text x="720" y="302" class="tiny">干 2.0 + 推进剂 3.4 = 5.4 t · 能力 2922 ≥ 2800 m/s</text>
+
+  <!-- ============ 下部左：动力下降主视觉 ============ -->
+  <rect x="20" y="340" width="600" height="280" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="370" class="hd">动力下降段</text>
+  <text x="600" y="370" text-anchor="end" class="tiny">L3 关口 · 触地下降率 ≤ 2 m/s</text>
+  <line x1="40" y1="380" x2="600" y2="380" stroke="#1E3A5F"/>
+
+  <!-- 月面 -->
+  <path d="M20 560 Q160 538 300 556 T600 548 L600 620 L20 620 Z" fill="#B8BEC7" stroke="#D6DEE8" stroke-width="1"/>
+  <ellipse cx="150" cy="588" rx="40" ry="9" fill="#8C95A3"/>
+  <ellipse cx="470" cy="596" rx="52" ry="12" fill="#8C95A3"/>
+  <ellipse cx="330" cy="570" rx="34" ry="7" fill="#9CA4B0" opacity="0.6"/>
+
+  <!-- 高度标尺 -->
+  <line x1="120" y1="416" x2="120" y2="548" stroke="#00D4FF" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="113" y1="430" x2="127" y2="430" stroke="#00D4FF"/>
+  <line x1="113" y1="482" x2="127" y2="482" stroke="#00D4FF"/>
+  <line x1="113" y1="530" x2="127" y2="530" stroke="#00D4FF"/>
+  <text x="108" y="434" text-anchor="end" class="tiny">100 m</text>
+  <text x="108" y="486" text-anchor="end" class="tiny">50 m</text>
+  <text x="108" y="534" text-anchor="end" class="tiny">10 m</text>
+  <line x1="120" y1="452" x2="250" y2="452" stroke="#FFB800" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="246" y="456" text-anchor="end" font-size="11" fill="#FFB800">当前 42 m</text>
+
+  <!-- 着陆区 -->
+  <ellipse cx="300" cy="556" rx="86" ry="16" fill="none" stroke="#00D4FF" stroke-width="2" stroke-dasharray="7 6"/>
+  <ellipse cx="300" cy="556" rx="52" ry="10" fill="none" stroke="#00D4FF" stroke-width="1.5"/>
+  <ellipse cx="300" cy="556" rx="26" ry="5" fill="none" stroke="#26DE81" stroke-width="2"/>
+  <line x1="300" y1="534" x2="300" y2="578" stroke="#00D4FF" stroke-width="1"/>
+  <line x1="218" y1="556" x2="382" y2="556" stroke="#00D4FF" stroke-width="1"/>
+  <text x="300" y="596" text-anchor="middle" font-size="12" fill="#3A4354" font-weight="700">着陆区</text>
+
+  <!-- 下降中的登陆器 -->
+  <g transform="translate(300,452)">
+    <rect x="-12" y="0" width="24" height="36" fill="#8BA3C7" stroke="#4A6080" stroke-width="1"/>
+    <rect x="12" y="6" width="10" height="10" fill="#00D4FF"/>
+    <polygon points="-4,36 4,36 2,44 -2,44" fill="#4A5A72"/>
+    <polygon points="0,44 -7,68 7,68" fill="url(#flame14)"/>
+    <line x1="-12" y1="26" x2="-21" y2="52" stroke="#8BA3C7" stroke-width="2.5"/>
+    <line x1="12" y1="26" x2="21" y2="52" stroke="#8BA3C7" stroke-width="2.5"/>
+    <line x1="-21" y1="52" x2="-27" y2="52" stroke="#8BA3C7" stroke-width="3"/>
+    <line x1="21" y1="52" x2="27" y2="52" stroke="#8BA3C7" stroke-width="3"/>
+  </g>
+  <text x="336" y="432" class="tl">登月舱</text>
+  <path d="M330 436 L316 450" stroke="#4A6080" stroke-width="1"/>
+  <text x="336" y="452" class="tiny">仅剩登月舱 · 主火箭不随行</text>
+
+  <!-- ============ 下部右：下降数据 + 按钮 ============ -->
+  <rect x="636" y="340" width="344" height="280" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="656" y="370" class="hd">动力下降数据</text>
+  <line x1="656" y1="380" x2="960" y2="380" stroke="#1E3A5F"/>
+
+  <text x="656" y="410" class="ts">距月高度</text>
+  <text x="960" y="412" text-anchor="end" class="num" font-size="22">42 m</text>
+
+  <text x="656" y="440" class="ts">下降率</text>
+  <text x="960" y="442" text-anchor="end" class="num" font-size="22" fill="#26DE81">1.8 m/s</text>
+  <rect x="656" y="452" width="96" height="7" rx="3.5" fill="#26DE81"/>
+  <rect x="756" y="452" width="96" height="7" fill="#FF9F43"/>
+  <rect x="856" y="452" width="48" height="7" rx="3.5" fill="#FF4757"/>
+  <polygon points="702,462 708,462 705,467" fill="#E8F0FE"/>
+  <text x="656" y="478" class="tiny">绿 &lt;2　黄 2–5　红 &gt;5 m/s</text>
+
+  <text x="656" y="504" class="ts">登月舱剩余推进池</text>
+  <text x="960" y="506" text-anchor="end" class="num" font-size="22">1.17 km/s</text>
+  <text x="960" y="524" text-anchor="end" class="tiny">下降池 1.9 · 全程实测耗 0.73 · 富余 1.17</text>
+
+  <line x1="656" y1="540" x2="960" y2="540" stroke="#1E3A5F"/>
+
+  <rect x="656" y="552" width="146" height="44" rx="4" fill="#FF9F43"/>
+  <text x="729" y="580" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1120">反转制动</text>
+  <rect x="814" y="552" width="146" height="44" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="887" y="580" text-anchor="middle" font-size="15" fill="#8BA3C7">关机</text>
+
+  <text x="20" y="634" class="tiny">※ 登月舱 5.4 t（干 2.0 + 推进剂 3.4）· 月面推重比 4.57 · 数值为界面示意，以 physics-model / phase2-spec 为准</text>
+</svg>

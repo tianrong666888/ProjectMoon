@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="标题开始页草图：游戏主标题、开始发射按钮、三个玩法亮点卡片与火箭月球背景">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1633"/><stop offset="1" stop-color="#122450"/>
+    </linearGradient>
+    <radialGradient id="earth" cx="35%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#4FC3E8"/><stop offset="0.55" stop-color="#1B6BB5"/><stop offset="1" stop-color="#0E3163"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#D6DEE8"/><stop offset="0.6" stop-color="#B8BEC7"/><stop offset="1" stop-color="#8C95A3"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5A623"/><stop offset="0.45" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E23B3B" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1B3A6B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .hd{font-size:16px;font-weight:700;fill:#E8EDF2}
+      .tl{font-size:14px;fill:#D6DEE8}
+      .ts{font-size:13px;fill:#8FA0B8}
+      .tiny{font-size:10px;fill:#8FA0B8}
+      .note{font-size:11px;fill:#5A7099}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg)"/>
+  <rect width="1000" height="640" fill="url(#grid)"/>
+
+  <!-- 星空 -->
+  <g fill="#8FA0B8" opacity="0.5">
+    <circle cx="80" cy="90" r="1.5"/><circle cx="180" cy="150" r="1"/><circle cx="300" cy="80" r="1.5"/>
+    <circle cx="420" cy="130" r="1"/><circle cx="520" cy="70" r="1.5"/><circle cx="700" cy="110" r="1"/>
+    <circle cx="760" cy="70" r="1.5"/><circle cx="940" cy="100" r="1"/><circle cx="960" cy="300" r="1.5"/>
+    <circle cx="40" cy="260" r="1"/><circle cx="250" cy="220" r="1.5"/>
+  </g>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#0E1E40"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#2E4A7A" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#5AD1E6">中国航天科普</text>
+  <text x="152" y="38" class="ts">互动实验室 · 登月任务</text>
+  <text x="976" y="38" text-anchor="end" class="tiny">建议 8 岁以上 · 约 5 分钟</text>
+
+  <!-- 背景天体 -->
+  <circle cx="60" cy="730" r="260" fill="url(#earth)" stroke="#4FC3E8" stroke-width="1.5" opacity="0.9"/>
+  <path d="M-40 540 q40 -22 84 -8 q20 10 4 24 q-34 18 -70 4 q-24 -8 -18 -20 Z" fill="#3E8E7E" opacity="0.8"/>
+  <circle cx="840" cy="170" r="66" fill="url(#moon)" stroke="#D6DEE8" stroke-width="1.5"/>
+  <circle cx="818" cy="150" r="11" fill="#8C95A3" opacity="0.8"/>
+  <circle cx="860" cy="192" r="8" fill="#8C95A3" opacity="0.8"/>
+  <circle cx="830" cy="206" r="6" fill="#8C95A3" opacity="0.8"/>
+  <text x="840" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#3A4354">月球</text>
+
+  <!-- 主视觉：上升的长征火箭（白色涂装 + 国旗标识） -->
+  <g stroke-linejoin="round">
+    <!-- 助推器：白色锥头 + 白色本体 + 深灰分离环 -->
+    <rect x="574" y="220" width="16" height="120" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="582,204 574,220 590,220" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="574" y="290" width="16" height="3" fill="#4A5A72"/>
+    <rect x="650" y="220" width="16" height="120" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <polygon points="658,204 650,220 666,220" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="650" y="290" width="16" height="3" fill="#4A5A72"/>
+    <!-- 芯级：白色锥形整流罩 + 白色箭体 + 深灰级间环 -->
+    <polygon points="620,142 596,198 644,198" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="600" y="198" width="40" height="170" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="600" y="290" width="40" height="4" fill="#4A5A72"/>
+    <polygon points="604,368 616,368 613,380 607,380" fill="#4A5A72"/>
+    <polygon points="624,368 636,368 633,380 627,380" fill="#4A5A72"/>
+    <polygon points="604,380 636,380 650,470 590,470" fill="url(#flame)"/>
+    <polygon points="610,380 630,380 636,430 604,430" fill="#FFE08A" opacity="0.85"/>
+  </g>
+  <!-- 箭体标识：五星红旗 + 中国航天 + CZ-5（红色仅点睛） -->
+  <g transform="translate(608,214)">
+    <rect x="0" y="0" width="15" height="10" fill="#E23B3B"/>
+    <circle cx="3.8" cy="3.4" r="1.4" fill="#F5A623"/>
+    <circle cx="7.5" cy="2" r="0.6" fill="#F5A623"/><circle cx="11" cy="3.8" r="0.6" fill="#F5A623"/>
+    <circle cx="11" cy="7" r="0.6" fill="#F5A623"/><circle cx="7.5" cy="8.3" r="0.6" fill="#F5A623"/>
+  </g>
+  <text x="620" y="252" text-anchor="middle" font-size="7" font-weight="700" fill="#2E4A7A">中国航天</text>
+  <text x="620" y="348" text-anchor="middle" font-size="9" font-weight="700" fill="#C1121F">CZ-5</text>
+  <text x="676" y="300" class="ts">长征火箭</text>
+  <line x1="672" y1="304" x2="646" y2="304" stroke="#5AD1E6" stroke-width="1.2"/>
+
+  <!-- 标题区 -->
+  <rect x="80" y="108" width="200" height="30" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="180" y="129" text-anchor="middle" font-size="13" fill="#5AD1E6">中国航天科普 · 互动游戏</text>
+  <text x="80" y="208" font-size="52" font-weight="700" fill="#E8EDF2">广寒宫任务</text>
+  <text x="84" y="250" font-size="21" fill="#F5A623">亲手拼火箭，送探测器造访广寒宫</text>
+  <line x1="84" y1="272" x2="240" y2="272" stroke="#E23B3B" stroke-width="3"/>
+  <text x="84" y="304" class="tl">从火箭拼装到月面软着陆，一步步体验中国航天的登月旅程。</text>
+  <text x="84" y="332" class="ts">调整配置、把握点火时机、学习真实的航天知识。</text>
+
+  <rect x="84" y="366" width="196" height="56" rx="8" fill="#C1121F"/>
+  <text x="182" y="402" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">开始任务 →</text>
+  <rect x="296" y="366" width="128" height="56" rx="8" fill="#1B3A6B" stroke="#5AD1E6"/>
+  <text x="360" y="402" text-anchor="middle" font-size="16" fill="#D6DEE8">怎么玩</text>
+
+  <!-- 三个玩法亮点 -->
+  <rect x="80" y="500" width="240" height="92" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <circle cx="112" cy="532" r="16" fill="#1B3A6B" stroke="#E23B3B" stroke-width="1.5"/>
+  <text x="112" y="538" text-anchor="middle" font-size="15" font-weight="700" fill="#E23B3B">1</text>
+  <text x="140" y="538" class="hd">拼装火箭</text>
+  <text x="100" y="572" class="ts">助推器 / 一级 / 二级自由搭配</text>
+
+  <rect x="340" y="500" width="240" height="92" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <circle cx="372" cy="532" r="16" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="372" y="538" text-anchor="middle" font-size="15" font-weight="700" fill="#5AD1E6">2</text>
+  <text x="400" y="538" class="hd">控制飞行</text>
+  <text x="360" y="572" class="ts">点火 / 关机 / 分级 / 时间加速</text>
+
+  <rect x="600" y="500" width="240" height="92" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <circle cx="632" cy="532" r="16" fill="#1B3A6B" stroke="#F5A623" stroke-width="1.5"/>
+  <text x="632" y="538" text-anchor="middle" font-size="15" font-weight="700" fill="#F5A623">3</text>
+  <text x="660" y="538" class="hd">学习知识</text>
+  <text x="620" y="572" class="ts">点 i 气泡，了解航天原理</text>
+
+  <text x="84" y="626" class="note">※ 轻量标题页，与五张核心玩法草图共用同一视觉系统</text>
+</svg>

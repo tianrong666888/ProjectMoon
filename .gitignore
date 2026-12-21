@@ -1,0 +1,18 @@
+# 测试与调试截图（非交付物）
+_ui_*.png
+prototype/_t3p*.png
+prototype/_ui_*.png
+
+# 草图渲染中间产物
+sketches/_render/
+
+# 编辑器/系统临时文件
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 注意：以下为交付物，必须保留
+# 广寒宫任务.html（单文件成品）
+# 广寒宫任务_独立运行版.zip（离线分发包）
+# prototype/assets/bgm/wandering-earth.m4a（BGM 源）

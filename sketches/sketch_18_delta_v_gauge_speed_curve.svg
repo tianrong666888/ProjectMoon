@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="知识点卡配图：左栏 Δv 仪表三色区红0到10黄10到13.1绿13.1到15，指针13.124刚好压过地月关口；右栏 6/L/L/M 速度曲线展示垂直爬升、线性转弯、平飞圆化、末端关机四段，关机点即近地点，末速7.68高度265公里">
+  <defs>
+    <linearGradient id="bg18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid18" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .mono{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;fill:#FFB800}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg18)"/>
+  <rect width="1000" height="640" fill="url(#grid18)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">三段式入轨：关机那一刻 = 近地点</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">知识点卡 ⑥　·　真实入轨 ≈262 km · |γ| ≤ 0.07°</text>
+
+  <!-- ============ 左栏：Δv 仪表（三色区） ============ -->
+  <rect x="20" y="72" width="410" height="470" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="40" y="102" class="hd">Δv 仪表 · 双关口三色区</text>
+  <text x="410" y="102" text-anchor="end" class="ts">构型 6/L/L/M · 起飞 707.4 t</text>
+  <line x1="40" y1="112" x2="410" y2="112" stroke="#1E3A5F"/>
+  <text x="40" y="136" class="tiny">量程 0–15 km/s　·　载 6.0 t ＋ 登月舱 5.4 t</text>
+
+  <!-- 三色区弧（圆心 (225,400) R=140；1 km/s = 12°） -->
+  <!-- 红 0–10.0 -->
+  <path d="M85 400 A140 140 0 0 1 295 278.8" fill="none" stroke="#FF4757" stroke-width="8" opacity="0.75"/>
+  <!-- 黄 10.0–13.1 -->
+  <path d="M295 278.8 A140 140 0 0 1 354 345.5" fill="none" stroke="#FF9F43" stroke-width="8" opacity="0.8"/>
+  <!-- 绿 13.1–15 -->
+  <path d="M354 345.5 A140 140 0 0 1 365 400" fill="none" stroke="#26DE81" stroke-width="8"/>
+  <!-- 表盘底弧 -->
+  <path d="M85 400 A140 140 0 0 1 365 400" fill="none" stroke="#1E3A5F" stroke-width="2"/>
+
+  <!-- 刻度 -->
+  <g font-size="9" fill="#4A6080" text-anchor="middle">
+    <text x="85" y="418">0</text>
+    <text x="149" y="272">5</text>
+    <text x="299" y="262">10.0</text>
+    <text x="357" y="330">13.1</text>
+    <text x="365" y="418">15</text>
+  </g>
+  <g stroke="#4A6080" stroke-width="1">
+    <line x1="85" y1="400" x2="85" y2="391"/>
+    <line x1="155" y1="278.8" x2="148" y2="285"/>
+    <line x1="295" y1="278.8" x2="302" y2="285"/>
+    <line x1="354" y1="345.5" x2="347" y2="351"/>
+    <line x1="365" y1="400" x2="365" y2="391"/>
+  </g>
+  <!-- 关口直标 -->
+  <text x="268" y="250" font-size="10" fill="#FF9F43">环地 10.0</text>
+  <text x="352" y="314" font-size="10" fill="#26DE81">地月 13.1</text>
+
+  <!-- 指针（13.124 → 刚过 13.1） -->
+  <line x1="225" y1="400" x2="354.2" y2="346.2" stroke="#FFB800" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="225" cy="400" r="7" fill="#FFB800"/>
+  <circle cx="354.2" cy="346.2" r="4" fill="#FFB800"/>
+
+  <!-- 读数 -->
+  <text x="225" y="452" text-anchor="middle" class="num">13.124</text>
+  <text x="225" y="472" text-anchor="middle" class="ts">km/s　·　账本总 Δv（绿区压线）</text>
+
+  <!-- 判定框 -->
+  <rect x="40" y="488" width="370" height="46" rx="4" fill="#0F172A" stroke="#26DE81" stroke-width="1.5"/>
+  <text x="56" y="510" font-size="13" font-weight="700" fill="#26DE81">√ 刚过地月关口 · 余量仅 0.02</text>
+  <text x="56" y="528" font-size="10" fill="#8BA3C7">端到端最轻可行 707.4 t　·　无三级构型全部 ×（上限 12.60）</text>
+
+  <!-- ============ 右栏：三段式速度曲线 ============ -->
+  <rect x="460" y="72" width="520" height="470" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="480" y="102" class="hd">实飞速度曲线 · 新制导四段</text>
+  <text x="960" y="102" text-anchor="end" class="ts">6/L/L/M · guidance 实测（dt=1.0）</text>
+  <line x1="480" y1="112" x2="960" y2="112" stroke="#1E3A5F"/>
+  <text x="480" y="136" class="tiny">时间 0–460 s　·　纵轴 0–8 km/s　·　高度全程 0 → 265 km（≈262 km 锁定平飞）</text>
+
+  <!-- 绘图区 -->
+  <rect x="500" y="160" width="450" height="270" fill="#0F172A" stroke="#1E3A5F"/>
+  <g stroke="#1E3A5F" stroke-width="1">
+    <line x1="500" y1="362.5" x2="950" y2="362.5"/>
+    <line x1="500" y1="295" x2="950" y2="295"/>
+    <line x1="500" y1="227.5" x2="950" y2="227.5"/>
+    <line x1="500" y1="160" x2="950" y2="160"/>
+  </g>
+  <g font-size="9" fill="#4A6080" text-anchor="end">
+    <text x="494" y="434">0</text>
+    <text x="494" y="366.5">2</text>
+    <text x="494" y="299">4</text>
+    <text x="494" y="231.5">6</text>
+    <text x="494" y="164">8</text>
+  </g>
+  <g font-size="9" fill="#4A6080" text-anchor="middle">
+    <text x="500" y="448">0</text>
+    <text x="612.5" y="448">115</text>
+    <text x="725" y="448">230</text>
+    <text x="837.5" y="448">345</text>
+    <text x="950" y="448">460</text>
+  </g>
+  <text x="725" y="466" text-anchor="middle" class="tiny">时间 T+ s</text>
+  <text x="496" y="168" text-anchor="end" class="tiny">km/s</text>
+
+  <!-- 速度曲线（青实线） -->
+  <polyline points="501,429.7 540,408.1 579,383.4 618,349.3 657,309.2 697,299.4 736,285.9 775,269.0 814,249.8 853,229.2 892,203.5 931,175.5 938,170.8" fill="none" stroke="#00D4FF" stroke-width="2.5"/>
+
+  <!-- 段界竖虚线（v=2500 m/s ≈ T+140；平飞锁定 ≈ T+161） -->
+  <line x1="637" y1="160" x2="637" y2="430" stroke="#FF9F43" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="660" y1="160" x2="660" y2="430" stroke="#FF9F43" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- 四段标注 -->
+  <text x="560" y="412" text-anchor="middle" font-size="11" font-weight="700" fill="#FFB800">① 垂直爬升</text>
+  <text x="560" y="426" text-anchor="middle" font-size="9" fill="#8BA3C7">pitch 90°</text>
+  <text x="649" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#FFB800">② 转弯</text>
+  <text x="649" y="196" text-anchor="middle" font-size="9" fill="#8BA3C7">90°→20°（到 2500 m/s）</text>
+  <text x="790" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#FFB800">③ 平飞圆化 vy→0</text>
+  <text x="790" y="344" text-anchor="middle" font-size="9" fill="#8BA3C7">高度锁定 ≈265 km</text>
+
+  <!-- 末端关机 -->
+  <line x1="938" y1="160" x2="938" y2="430" stroke="#26DE81" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="938" cy="170.8" r="5" fill="#26DE81"/>
+  <text x="932" y="186" text-anchor="end" font-size="11" font-weight="700" fill="#26DE81">④ 末端关机 T+448 s</text>
+  <text x="932" y="202" text-anchor="end" font-size="10" fill="#8BA3C7">末速 7.68 · 高度 265 km</text>
+  <text x="932" y="218" text-anchor="end" font-size="10" fill="#8BA3C7">|γ| ≈ 0° · 速度达圆轨速度</text>
+
+  <!-- 图例 -->
+  <g>
+    <line x1="484" y1="482" x2="512" y2="482" stroke="#00D4FF" stroke-width="2.5"/>
+    <text x="520" y="486" class="ts">实线：实飞速度 → 末端 7.68（圆轨速度）· 池余 3.31 ≥ TLI 3.11</text>
+    <line x1="484" y1="502" x2="512" y2="502" stroke="#FF9F43" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="520" y="506" class="ts">橙虚线：段界（速度 2500 m/s 进平飞 · 高度锁定开始圆化）</text>
+  </g>
+  <text x="480" y="528" font-size="10" fill="#8BA3C7">不是把角度压平就算入轨 —— 还要速度够，否则平飞那一刻反而是最高点，下一秒就掉下来</text>
+
+  <!-- ============ 底部结论条 ============ -->
+  <rect x="20" y="556" width="960" height="64" rx="4" fill="#0F172A" stroke="#FF9F43" stroke-width="1.5"/>
+  <text x="44" y="584" font-size="14" font-weight="700" fill="#FFB800">关机那一刻 = 近地点 —— γ 拉平 ＋ 速度达到圆轨速度，才是真的入轨</text>
+  <text x="44" y="606" font-size="10" fill="#8BA3C7">三段式制导：垂直爬升 → 线性转弯（90°→20°）→ 比例平飞把 vy 压到 0 → 末端自动关机 · 216 构型真轨道 200/216 · 撞地 0 · 逃逸 0</text>
+
+  <text x="20" y="634" class="tiny">※ 数值为界面示意，实测自 prototype/physics.js（CONFIG.GUIDANCE：V_TURN 2500 · P1 20° · KV 0.5 · GATE 0.02 · V_FRAC 1.0），以 physics-model.md §13.17 为准</text>
+</svg>

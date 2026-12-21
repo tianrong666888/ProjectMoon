@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="地月转移阶段草图：地球月球、转移轨道、近地点加速提示、剩余Delta-v与地月转移点火TLI按钮">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1633"/><stop offset="1" stop-color="#122450"/>
+    </linearGradient>
+    <radialGradient id="earth" cx="35%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#4FC3E8"/><stop offset="0.55" stop-color="#1B6BB5"/><stop offset="1" stop-color="#0E3163"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1B3A6B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8EDF2}
+      .hd{font-size:16px;font-weight:700;fill:#E8EDF2}
+      .tl{font-size:14px;fill:#D6DEE8}
+      .ts{font-size:13px;fill:#8FA0B8}
+      .tiny{font-size:10px;fill:#8FA0B8}
+      .tn{font-family:"Roboto Mono","Consolas",monospace;font-size:26px;font-weight:700;fill:#F5A623}
+      .note{font-size:11px;fill:#5A7099}
+      .lead{stroke:#5AD1E6;stroke-width:1.2;fill:none}
+      .dot{fill:#E23B3B}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg)"/>
+  <rect width="1000" height="640" fill="url(#grid)"/>
+
+  <g fill="#8FA0B8" opacity="0.45">
+    <circle cx="120" cy="120" r="1.5"/><circle cx="330" cy="96" r="1"/><circle cx="450" cy="180" r="1.5"/>
+    <circle cx="620" cy="80" r="1"/><circle cx="700" cy="300" r="1.5"/><circle cx="950" cy="110" r="1"/>
+    <circle cx="900" cy="330" r="1.5"/><circle cx="60" cy="240" r="1"/><circle cx="390" cy="470" r="1.5"/>
+  </g>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#0E1E40"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#2E4A7A" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#5AD1E6">中国航天科普</text>
+  <text x="152" y="38" class="tt">地月转移 · 地月转移点火（TLI）</text>
+  <text x="676" y="27" class="tiny">阶段 3 / 5</text>
+  <circle cx="790" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="790" y="46" text-anchor="middle" class="tiny">1</text>
+  <circle cx="838" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="838" y="46" text-anchor="middle" class="tiny">2</text>
+  <circle cx="886" cy="22" r="7" class="dot"/><text x="886" y="46" text-anchor="middle" class="tiny">3</text>
+  <circle cx="934" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="934" y="46" text-anchor="middle" class="tiny">4</text>
+  <circle cx="982" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="982" y="46" text-anchor="middle" class="tiny">5</text>
+
+  <!-- 地球 -->
+  <circle cx="170" cy="380" r="104" fill="none" stroke="#5AD1E6" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="170" cy="380" r="95" fill="url(#earth)" stroke="#4FC3E8" stroke-width="1.5"/>
+  <path d="M126 338 q18 -12 38 -4 q10 6 2 15 q-14 10 -32 5 q-14 -4 -8 -16 Z" fill="#3E8E7E" opacity="0.85"/>
+  <path d="M180 366 q24 -8 38 6 q6 10 -6 17 q-20 8 -34 -3 q-8 -10 2 -20 Z" fill="#3E8E7E" opacity="0.85"/>
+  <text x="170" y="386" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF2">地球</text>
+
+  <!-- 月球 -->
+  <circle cx="830" cy="200" r="58" fill="#B8BEC7" stroke="#D6DEE8" stroke-width="1.5"/>
+  <circle cx="812" cy="182" r="9" fill="#8C95A3"/>
+  <circle cx="848" cy="214" r="7" fill="#8C95A3"/>
+  <circle cx="820" cy="224" r="5" fill="#8C95A3"/>
+  <text x="830" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#3A4354">月球</text>
+
+  <!-- 转移轨道 -->
+  <path d="M250 335 C430 120 640 115 775 230" fill="none" stroke="#5AD1E6" stroke-width="2.5" stroke-dasharray="8 7"/>
+  <polygon points="470,140 458,140 466,150" fill="#5AD1E6"/>
+  <polygon points="700,160 690,166 698,173" fill="#5AD1E6"/>
+  <text x="430" y="252" class="ts" transform="rotate(-8 430 252)">地月转移轨道</text>
+
+  <!-- 近地点加速提示 -->
+  <circle cx="250" cy="335" r="9" fill="none" stroke="#E23B3B" stroke-width="2.5"/>
+  <circle cx="250" cy="335" r="17" fill="none" stroke="#E23B3B" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="250" cy="335" r="4" class="dot"/>
+  <path class="lead" d="M250 335 L282 402"/>
+  <text x="288" y="406" class="tl">近地点加速（点火窗口）</text>
+  <text x="288" y="430" font-size="12" fill="#E23B3B">近地点点火最省燃料</text>
+
+  <!-- 近地点窗口指示器（绿=可点火 / 灰=等待） -->
+  <text x="288" y="456" class="tiny">近地点窗口指示器</text>
+  <rect x="288" y="464" width="180" height="10" rx="5" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <rect x="288" y="464" width="180" height="10" rx="5" fill="#2FA84F"/>
+  <text x="476" y="473" font-size="12" fill="#2FA84F">就绪 √</text>
+
+  <!-- 抵达提示 -->
+  <path class="lead" d="M770 205 L742 126"/>
+  <text x="764" y="120" text-anchor="end" class="tl">约 3 天后抵达月球 · 38 万公里</text>
+
+  <!-- 飞行中的火箭 -->
+  <g transform="translate(529,159) rotate(82)" stroke-linejoin="round">
+    <polygon points="0,-18 -7,-4 7,-4" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="-7" y="-4" width="14" height="22" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="-7" y="6" width="14" height="3" fill="#4A5A72"/>
+    <polygon points="-4,18 4,18 0,28" fill="#F5A623"/>
+  </g>
+  <text x="470" y="196" text-anchor="end" class="ts">火箭（转移飞行中）</text>
+
+  <!-- 左下：知识点气泡 + 时间加速 -->
+  <rect x="24" y="500" width="440" height="108" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <text x="44" y="530" class="hd">知识点（点击 i 展开）</text>
+  <text x="300" y="530" class="ts">时间加速</text>
+  <rect x="368" y="514" width="28" height="22" rx="5" fill="#C1121F"/>
+  <text x="382" y="530" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">1x</text>
+  <rect x="400" y="514" width="28" height="22" rx="5" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="414" y="530" text-anchor="middle" font-size="11" fill="#8FA0B8">5x</text>
+  <rect x="432" y="514" width="32" height="22" rx="5" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="448" y="530" text-anchor="middle" font-size="11" fill="#8FA0B8">20x</text>
+  <line x1="44" y1="542" x2="444" y2="542" stroke="#2E4A7A"/>
+
+  <circle cx="54" cy="566" r="10" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="54" y="571" text-anchor="middle" font-size="12" font-weight="700" fill="#5AD1E6">i</text>
+  <text x="72" y="570" class="ts">第二宇宙速度 11.2 km/s</text>
+  <circle cx="266" cy="566" r="10" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="266" y="571" text-anchor="middle" font-size="12" font-weight="700" fill="#5AD1E6">i</text>
+  <text x="284" y="570" class="ts">地月平均距离约 38 万公里</text>
+
+  <circle cx="54" cy="596" r="10" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="54" y="601" text-anchor="middle" font-size="12" font-weight="700" fill="#5AD1E6">i</text>
+  <text x="72" y="600" class="ts">奥伯特效应：近地点点火最省燃料</text>
+
+  <!-- 右下控制 -->
+  <rect x="730" y="350" width="246" height="278" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <text x="750" y="382" class="hd">转移控制</text>
+  <line x1="750" y1="396" x2="956" y2="396" stroke="#2E4A7A"/>
+  <text x="750" y="424" class="ts">剩余 Δv</text>
+  <text x="750" y="460" class="tn">3.20</text>
+  <text x="838" y="460" font-size="13" fill="#F5A623">km/s</text>
+  <text x="750" y="492" class="ts">当前速度</text>
+  <text x="750" y="520" font-size="16" fill="#D6DEE8">10.90 km/s</text>
+  <rect x="750" y="534" width="206" height="44" rx="8" fill="#C1121F"/>
+  <text x="853" y="562" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">地月转移点火（TLI）</text>
+  <rect x="750" y="586" width="206" height="36" rx="8" fill="#1B3A6B" stroke="#5AD1E6"/>
+  <text x="853" y="610" text-anchor="middle" font-size="14" fill="#D6DEE8">滑行</text>
+
+  <text x="24" y="628" class="note">※ 数值为界面示意，以 physics-model 为准</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="失败诊断卡草图：F4燃料耗尽亚轨道落回的三段式诊断、数据证据、一键应用建议与失败图鉴收集进度">
+  <defs>
+    <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1633"/><stop offset="1" stop-color="#122450"/>
+    </linearGradient>
+    <pattern id="grid9" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1B3A6B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8EDF2}
+      .hd{font-size:15px;font-weight:700;fill:#E8EDF2}
+      .ts{font-size:13px;fill:#8FA0B8}
+      .tiny{font-size:11px;fill:#5A7099}
+      .body{font-size:13px;fill:#D6DEE8}
+      .num{font-family:"Roboto Mono",Consolas,monospace;font-size:18px;font-weight:700;fill:#F5A623}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg9)"/>
+  <rect width="1000" height="640" fill="url(#grid9)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#0E1E40"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#2E4A7A" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#5AD1E6">广寒宫任务</text>
+  <text x="152" y="38" class="tt">失败诊断卡 · 这是这局学到的东西</text>
+  <text x="976" y="38" text-anchor="end" class="ts">失败图鉴 2 / 8</text>
+
+  <!-- 主卡片 -->
+  <rect x="40" y="78" width="920" height="522" rx="12" fill="#122450" stroke="#2E4A7A"/>
+
+  <!-- 失败标识 -->
+  <rect x="60" y="100" width="540" height="72" rx="8" fill="#1B3A6B" stroke="#E23B3B"/>
+  <circle cx="92" cy="136" r="18" fill="#FF9F43"/>
+  <text x="92" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#0A1633">!</text>
+  <text x="122" y="130" font-size="19" font-weight="700" fill="#E8EDF2">F4 燃料耗尽 · 亚轨道落回</text>
+  <text x="122" y="156" font-size="13" fill="#F5A623">「就差一口气，油先没了」</text>
+
+  <!-- 三段式诊断 -->
+  <rect x="60" y="184" width="540" height="88" rx="8" fill="#0F2247" stroke="#2E4A7A"/>
+  <circle cx="86" cy="210" r="12" fill="#E23B3B"/>
+  <text x="86" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="108" y="215" class="hd">发生了什么</text>
+  <text x="80" y="240" class="body">火箭飞起来了，可高度卡在 180 公里就往下掉，</text>
+  <text x="80" y="262" class="body">速度怎么也到不了 7.9。</text>
+
+  <rect x="60" y="282" width="540" height="104" rx="8" fill="#0F2247" stroke="#2E4A7A"/>
+  <circle cx="86" cy="308" r="12" fill="#F5A623"/>
+  <text x="86" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#0A1633">2</text>
+  <text x="108" y="313" class="hd">为什么</text>
+  <text x="80" y="338" class="body">你一直竖着推，重力每一秒都在往下拽——1.4 公里每秒的</text>
+  <text x="80" y="362" class="body">速度就这么白丢了。燃料烧光，还差一口气。</text>
+
+  <rect x="60" y="396" width="540" height="112" rx="8" fill="#0F2247" stroke="#2FA84F"/>
+  <circle cx="86" cy="422" r="12" fill="#2FA84F"/>
+  <text x="86" y="427" text-anchor="middle" font-size="13" font-weight="700" fill="#0A1633">3</text>
+  <text x="108" y="427" class="hd">下次怎么改</text>
+  <text x="80" y="452" class="body">起飞 6 秒后开始慢慢压低 pitch：</text>
+  <text x="80" y="474" class="body">55°→35°→15°→0°，让速度横着长。</text>
+  <text x="80" y="496" class="body">点『一键应用建议』直接帮你设好参考转弯。</text>
+
+  <text x="60" y="532" class="tiny">不扣分、不惩罚 · 每次失败只记一次学习</text>
+
+  <!-- 右侧：数据证据 -->
+  <text x="624" y="108" class="hd">数据证据（当时）</text>
+  <line x1="624" y1="122" x2="940" y2="122" stroke="#2E4A7A"/>
+  <text x="624" y="148" class="ts">俯仰角 pitch</text>
+  <text x="940" y="148" text-anchor="end" class="num">90°</text>
+  <text x="624" y="180" class="ts">推力 throttle</text>
+  <text x="940" y="180" text-anchor="end" class="num">100%</text>
+  <text x="624" y="212" class="ts">剩余 Δv</text>
+  <text x="940" y="212" text-anchor="end" class="num">0.00 km/s</text>
+  <text x="624" y="244" class="ts">推重比 TWR</text>
+  <text x="940" y="244" text-anchor="end" class="num">2.35</text>
+  <text x="624" y="272" class="tiny">当时你一直垂直向上推，攻角越拉越大。</text>
+
+  <line x1="624" y1="288" x2="940" y2="288" stroke="#2E4A7A"/>
+  <rect x="624" y="302" width="316" height="42" rx="8" fill="#C1121F"/>
+  <text x="782" y="330" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">一键应用建议</text>
+  <rect x="624" y="352" width="316" height="42" rx="8" fill="#1B3A6B" stroke="#5AD1E6"/>
+  <text x="782" y="380" text-anchor="middle" font-size="16" font-weight="700" fill="#D6DEE8">再飞一次</text>
+  <rect x="624" y="402" width="316" height="38" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="782" y="428" text-anchor="middle" font-size="14" fill="#8FA0B8">看失败回放（最后 15 秒）</text>
+
+  <line x1="624" y1="456" x2="940" y2="456" stroke="#2E4A7A"/>
+  <text x="624" y="480" class="hd">失败图鉴 · 收集进度</text>
+  <rect x="624" y="494" width="316" height="10" rx="5" fill="#2E4A7A"/>
+  <rect x="624" y="494" width="79" height="10" rx="5" fill="#5AD1E6"/>
+  <text x="940" y="522" text-anchor="end" font-size="12" fill="#5AD1E6">2/8 · 差一口气俱乐部</text>
+
+  <!-- 鼓励语 -->
+  <rect x="624" y="540" width="316" height="46" rx="8" fill="#1B3A6B" stroke="#2FA84F"/>
+  <text x="640" y="560" font-size="12" fill="#D6DEE8">每次失败都在教你——</text>
+  <text x="640" y="578" font-size="12" font-weight="700" fill="#2FA84F">再飞一次，你会更懂它。</text>
+
+  <text x="60" y="588" class="tiny">※ 数据为界面示意，以 physics-model / failure-tutorial 为准</text>
+</svg>

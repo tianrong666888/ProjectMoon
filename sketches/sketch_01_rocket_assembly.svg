@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="火箭拼装界面草图：助推器数量、一级二级三档选择、Delta-v总表与火箭侧视概念图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1633"/><stop offset="1" stop-color="#122450"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1B3A6B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8EDF2}
+      .hd{font-size:16px;font-weight:700;fill:#E8EDF2}
+      .tl{font-size:14px;fill:#D6DEE8}
+      .ts{font-size:13px;fill:#8FA0B8}
+      .tiny{font-size:10px;fill:#8FA0B8}
+      .tn{font-family:"Roboto Mono","Consolas",monospace;font-size:30px;font-weight:700;fill:#F5A623}
+      .lead{stroke:#5AD1E6;stroke-width:1.2;fill:none}
+      .note{font-size:11px;fill:#5A7099}
+      .dot{fill:#E23B3B}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg)"/>
+  <rect width="1000" height="640" fill="url(#grid)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="60" fill="#0E1E40"/>
+  <line x1="0" y1="60" x2="1000" y2="60" stroke="#2E4A7A" stroke-width="1"/>
+  <rect x="24" y="16" width="112" height="28" rx="6" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="80" y="35" text-anchor="middle" font-size="12" fill="#5AD1E6">中国航天科普</text>
+  <text x="152" y="38" class="tt">火箭拼装 · 配置你的长征火箭</text>
+  <text x="676" y="27" class="tiny">阶段 1 / 5</text>
+  <circle cx="790" cy="22" r="7" class="dot"/><text x="790" y="46" text-anchor="middle" class="tiny">1</text>
+  <circle cx="838" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="838" y="46" text-anchor="middle" class="tiny">2</text>
+  <circle cx="886" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="886" y="46" text-anchor="middle" class="tiny">3</text>
+  <circle cx="934" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="934" y="46" text-anchor="middle" class="tiny">4</text>
+  <circle cx="982" cy="22" r="7" fill="#1B3A6B" stroke="#5A7099"/><text x="982" y="46" text-anchor="middle" class="tiny">5</text>
+
+  <!-- 左侧控制面板 -->
+  <rect x="24" y="80" width="284" height="528" rx="12" fill="#122450" stroke="#2E4A7A"/>
+  <text x="44" y="114" class="hd">火箭配置</text>
+  <line x1="44" y1="128" x2="288" y2="128" stroke="#2E4A7A"/>
+
+  <text x="44" y="158" class="tl">助推器数量</text>
+  <text x="288" y="158" text-anchor="end" class="ts">4 枚</text>
+  <rect x="44" y="172" width="78" height="40" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="83" y="198" text-anchor="middle" font-size="16" fill="#8FA0B8">0</text>
+  <rect x="130" y="172" width="78" height="40" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="169" y="198" text-anchor="middle" font-size="16" fill="#8FA0B8">2</text>
+  <rect x="216" y="172" width="68" height="40" rx="8" fill="#C1121F"/>
+  <text x="250" y="198" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">4</text>
+
+  <text x="44" y="246" class="tl">一级</text>
+  <text x="288" y="246" text-anchor="end" class="ts">大</text>
+  <rect x="44" y="258" width="78" height="34" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="83" y="281" text-anchor="middle" font-size="15" fill="#8FA0B8">小</text>
+  <rect x="130" y="258" width="78" height="34" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="169" y="281" text-anchor="middle" font-size="15" fill="#8FA0B8">中</text>
+  <rect x="216" y="258" width="68" height="34" rx="8" fill="#C1121F"/>
+  <text x="250" y="281" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">大</text>
+
+  <text x="44" y="312" class="tl">二级</text>
+  <text x="288" y="312" text-anchor="end" class="ts">大</text>
+  <rect x="44" y="324" width="78" height="34" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="83" y="347" text-anchor="middle" font-size="15" fill="#8FA0B8">小</text>
+  <rect x="130" y="324" width="78" height="34" rx="8" fill="#1B3A6B" stroke="#2E4A7A"/>
+  <text x="169" y="347" text-anchor="middle" font-size="15" fill="#8FA0B8">中</text>
+  <rect x="216" y="324" width="68" height="34" rx="8" fill="#C1121F"/>
+  <text x="250" y="347" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">大</text>
+
+  <line x1="44" y1="374" x2="288" y2="374" stroke="#2E4A7A"/>
+  <text x="44" y="404" class="hd">Δv总表</text>
+  <!-- i 信息气泡：点击查看齐奥尔科夫斯基公式 -->
+  <circle cx="280" cy="396" r="10" fill="#1B3A6B" stroke="#5AD1E6" stroke-width="1.5"/>
+  <text x="280" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#5AD1E6">i</text>
+
+  <text x="44" y="450" class="tn">11.662</text>
+  <text x="168" y="450" font-size="15" fill="#F5A623">km/s</text>
+
+  <!-- Δv 三色分区：0-14 km/s，环地关口 10.0，地月关口 13.1；琥珀刻线 = 当前读数 11.662 -->
+  <rect x="44" y="468" width="244" height="10" rx="3" fill="#E23B3B"/>
+  <rect x="218.3" y="468" width="54" height="10" fill="#F5A623"/>
+  <rect x="272.3" y="468" width="15.7" height="10" rx="3" fill="#2FA84F"/>
+  <line x1="218.3" y1="462" x2="218.3" y2="484" stroke="#E8EDF2" stroke-width="2"/>
+  <line x1="272.3" y1="462" x2="272.3" y2="484" stroke="#E8EDF2" stroke-width="2"/>
+  <line x1="247.3" y1="460" x2="247.3" y2="484" stroke="#F5A623" stroke-width="2"/>
+  <text x="44" y="498" class="tiny">0</text>
+  <text x="218" y="498" text-anchor="middle" font-size="11" fill="#E8EDF2">10.0 入轨线</text>
+  <text x="288" y="514" text-anchor="end" font-size="11" fill="#E8EDF2">13.1 奔月线</text>
+  <text x="44" y="536" font-size="13" fill="#F5A623">余量 +1.66 km/s · 仅入轨 · 距奔月差 1.44</text>
+  <text x="44" y="560" class="ts">红＜10.0 失败　黄 10.0~13.1 仅入轨　绿≥13.1 可奔月</text>
+  <text x="44" y="572" class="tiny">这架 4 助推器、无三级的配置只能入轨；</text>
+  <text x="44" y="584" class="tiny">加三级与更大助推器可奔月 → 完整装配见 sketch_10</text>
+  <text x="44" y="598" class="note">i 齐奥尔科夫斯基公式 Δv = Isp·g0·ln(m0/mf)</text>
+
+  <!-- 中央主体：火箭侧视概念图（长征系白色涂装） -->
+  <g stroke-linejoin="round">
+    <g>
+      <!-- 助推器：白色锥头 + 白色本体 + 深灰分离环 + 深灰喷口（本体与一级等高） -->
+      <polygon points="568,286 556,318 580,318" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="556" y="318" width="24" height="160" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="556" y="400" width="24" height="4" fill="#4A5A72"/>
+      <polygon points="556,478 580,478 576,492 560,492" fill="#4A5A72"/>
+      <polygon points="596,286 584,318 608,318" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="584" y="318" width="24" height="160" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="584" y="400" width="24" height="4" fill="#4A5A72"/>
+      <polygon points="584,478 608,478 604,492 588,492" fill="#4A5A72"/>
+      <polygon points="704,286 692,318 716,318" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="692" y="318" width="24" height="160" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="692" y="400" width="24" height="4" fill="#4A5A72"/>
+      <polygon points="692,478 716,478 712,492 696,492" fill="#4A5A72"/>
+      <polygon points="732,286 720,318 744,318" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="720" y="318" width="24" height="160" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+      <rect x="720" y="400" width="24" height="4" fill="#4A5A72"/>
+      <polygon points="720,478 744,478 740,492 724,492" fill="#4A5A72"/>
+    </g>
+    <!-- 芯级：白色锥形整流罩 + 二级 + 级间环 + 一级 + 尾段 + 深灰喷口 -->
+    <polygon points="650,104 622,168 678,168" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="628" y="168" width="44" height="140" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="626" y="300" width="48" height="6" fill="#4A5A72"/>
+    <rect x="622" y="318" width="56" height="160" fill="#FFFFFF" stroke="#8FA0B8" stroke-width="1"/>
+    <rect x="622" y="390" width="56" height="4" fill="#4A5A72"/>
+    <rect x="628" y="478" width="44" height="14" fill="#8C95A3"/>
+    <polygon points="630,492 642,492 639,506 633,506" fill="#4A5A72"/>
+    <polygon points="644,492 656,492 653,506 647,506" fill="#4A5A72"/>
+    <polygon points="658,492 670,492 667,506 661,506" fill="#4A5A72"/>
+  </g>
+  <!-- 二级箭体上的五星红旗（红底 + 黄星，简化；长征涂装红色仅点睛） -->
+  <g transform="translate(640,180)">
+    <rect x="0" y="0" width="18" height="12" fill="#E23B3B"/>
+    <circle cx="4.5" cy="4" r="1.7" fill="#F5A623"/>
+    <circle cx="9" cy="2.3" r="0.8" fill="#F5A623"/><circle cx="13" cy="4.5" r="0.8" fill="#F5A623"/>
+    <circle cx="13" cy="8.5" r="0.8" fill="#F5A623"/><circle cx="9" cy="10" r="0.8" fill="#F5A623"/>
+  </g>
+  <!-- 箭体标识：中国航天 + CASC + CZ-5（红色仅点睛） -->
+  <text x="650" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#2E4A7A">中国航天</text>
+  <text x="650" y="264" text-anchor="middle" font-size="7" fill="#1B6BB5">CASC</text>
+  <text x="650" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#C1121F">CZ-5</text>
+
+  <!-- 顶部探测器（载荷 6t） -->
+  <circle cx="650" cy="146" r="7" fill="#C1121F"/>
+  <rect x="634" y="143" width="10" height="6" fill="#5AD1E6"/>
+  <rect x="656" y="143" width="10" height="6" fill="#5AD1E6"/>
+  <path class="lead" d="M642 146 L560 130"/>
+  <text x="554" y="134" text-anchor="end" class="tl">探测器（载荷 6t）</text>
+  <circle cx="662" cy="126" r="3" class="dot"/><path class="lead" d="M662 126 L756 106"/>
+  <text x="762" y="110" class="tl">整流罩</text>
+  <circle cx="672" cy="220" r="3" class="dot"/><path class="lead" d="M672 220 L760 200"/>
+  <text x="766" y="204" class="tl">二级（小/中/大）</text>
+  <circle cx="678" cy="380" r="3" class="dot"/><path class="lead" d="M678 380 L766 360"/>
+  <text x="772" y="364" class="tl">一级（小/中/大）</text>
+  <circle cx="568" cy="360" r="3" class="dot"/><path class="lead" d="M568 360 L470 344"/>
+  <text x="464" y="348" text-anchor="end" class="tl">助推器 ×4（可选 0/2/4）</text>
+  <circle cx="650" cy="500" r="3" class="dot"/><path class="lead" d="M650 500 L768 522"/>
+  <text x="774" y="526" class="tl">发动机喷口</text>
+  <text x="650" y="560" text-anchor="middle" class="note">图 1 · 火箭侧视概念图（改变配置时实时重绘）</text>
+  <text x="320" y="628" class="note">助推器本体与一级等高同起点（长征五号比例）</text>
+
+  <rect x="636" y="576" width="160" height="44" rx="8" fill="#1B3A6B" stroke="#E23B3B"/>
+  <text x="716" y="604" text-anchor="middle" font-size="15" fill="#D6DEE8">推荐配置</text>
+  <rect x="812" y="576" width="164" height="44" rx="8" fill="#C1121F"/>
+  <text x="894" y="604" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">开始发射</text>
+</svg>

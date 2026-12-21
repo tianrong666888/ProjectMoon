@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="星图建议走廊带草图：地球焦点、名义椭圆、百分之十五上下界夹成的半透明青蓝走廊带、玩家实际转移椭圆琥珀实线与走廊偏移标注">
+  <defs>
+    <linearGradient id="bg13" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1120"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="earth13" cx="35%" cy="32%" r="76%">
+      <stop offset="0" stop-color="#4FC3E8"/><stop offset="0.55" stop-color="#1B6BB5"/><stop offset="1" stop-color="#0E3163"/>
+    </radialGradient>
+    <radialGradient id="moon13" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#D6DEE8"/><stop offset="0.6" stop-color="#B8BEC7"/><stop offset="1" stop-color="#8C95A3"/>
+    </radialGradient>
+    <pattern id="grid13" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#1E3A5F" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+      .tt{font-size:20px;font-weight:700;fill:#E8F0FE}
+      .hd{font-size:15px;font-weight:700;fill:#E8F0FE}
+      .tl{font-size:13px;fill:#E8F0FE}
+      .ts{font-size:12px;fill:#8BA3C7}
+      .tiny{font-size:10px;fill:#4A6080}
+      .num{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;fill:#FFB800}
+      .mono{font-family:"JetBrains Mono","SF Mono","Consolas",monospace;font-variant-numeric:tabular-nums}
+    </style>
+  </defs>
+
+  <rect width="1000" height="640" fill="url(#bg13)"/>
+  <rect width="1000" height="640" fill="url(#grid13)"/>
+
+  <!-- 顶栏 -->
+  <rect width="1000" height="56" fill="#0B1120"/>
+  <line x1="0" y1="56" x2="1000" y2="56" stroke="#1E3A5F"/>
+  <text x="24" y="34" class="hd">广寒宫任务</text>
+  <text x="130" y="34" class="tt">星图 · 建议走廊带</text>
+  <text x="976" y="34" text-anchor="end" class="tiny">阶段 3 / 5　·　控件规格</text>
+
+  <!-- 走廊状态横幅 -->
+  <rect x="20" y="72" width="440" height="40" rx="4" fill="#0F172A" stroke="#26DE81"/>
+  <circle cx="44" cy="92" r="9" fill="#26DE81"/>
+  <path d="M39 92 l4 4 l7 -8" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="97" class="tl">走廊内 √　偏移 +3%</text>
+  <text x="440" y="97" text-anchor="end" class="ts">远地点 395,900 km</text>
+
+  <!-- 滑行段说明 -->
+  <rect x="470" y="72" width="510" height="40" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="490" y="97" class="ts">滑行段：航程时间已压缩 ×10000（真实航程约 5 天）</text>
+
+  <!-- ============ 星图主视觉 ============ -->
+  <rect x="20" y="128" width="760" height="492" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+
+  <!--
+    几何：地球焦点在 (400, 374)，走廊完全落在星图面板 (20..780) 内
+    名义远地点 384,400 km → 画面 x = 640
+    走廊上界 442,060 km → x = 400 + 1.15*240 = 676
+    走廊下界 326,740 km → x = 400 + 0.85*240 = 604
+    名义椭圆 rx = 240, ry = 84
+    走廊上界 rx = 276, ry = 96.6；下界 rx = 204, ry = 71.4
+  -->
+  <g>
+    <!-- 走廊带：两条椭圆夹成的填充带（先铺填充，再画边界） -->
+    <path d="M400 277.4 A276 96.6 0 0 1 400 470.6 A204 71.4 0 0 0 400 277.4 Z" fill="#00D4FF" fill-opacity="0.2"/>
+    <ellipse cx="400" cy="374" rx="276" ry="96.6" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <ellipse cx="400" cy="374" rx="204" ry="71.4" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <!-- 名义椭圆（带心） -->
+    <ellipse cx="400" cy="374" rx="240" ry="84" fill="none" stroke="#8BA3C7" stroke-width="1.5" stroke-dasharray="3 5"/>
+  </g>
+
+  <!-- 地球 -->
+  <circle cx="400" cy="374" r="30" fill="url(#earth13)" stroke="#4FC3E8" stroke-width="1.5"/>
+  <path d="M382 365 q11 -6 20 -2 q5 4 1 8 q-8 5 -17 2 q-6 -4 -4 -8 Z" fill="#3E8E7E" opacity="0.85"/>
+  <text x="400" y="420" text-anchor="middle" class="tl" font-weight="700">地球（轨道焦点）</text>
+
+  <!-- 月球：落在名义椭圆远地点方向 -->
+  <circle cx="640" cy="374" r="24" fill="url(#moon13)" stroke="#D6DEE8" stroke-width="1.5"/>
+  <circle cx="631" cy="367" r="4.5" fill="#8C95A3"/>
+  <circle cx="647" cy="383" r="3.5" fill="#8C95A3"/>
+  <text x="640" y="414" text-anchor="middle" class="tl" font-weight="700">月球</text>
+  <text x="640" y="430" text-anchor="middle" class="tiny">38 万公里外</text>
+
+  <!-- 玩家实际转移椭圆：实线琥珀，远地点略高于名义（偏移 +3%） -->
+  <ellipse cx="400" cy="374" rx="247.2" ry="86.5" fill="none" stroke="#FFB800" stroke-width="3"/>
+  <!-- 实际远地点标记 -->
+  <circle cx="647.2" cy="374" r="6" fill="#FFB800"/>
+  <circle cx="647.2" cy="374" r="12" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.5"/>
+  <path class="lead" d="M647.2 374 L647.2 288"/>
+  <text x="647.2" y="274" text-anchor="middle" class="tl" fill="#FFB800">实际远地点 395,900 km</text>
+  <text x="647.2" y="292" text-anchor="middle" class="tiny" fill="#FFB800">偏移 +3%</text>
+
+  <!-- 近地点标记 -->
+  <circle cx="400" cy="374" r="5" fill="#FFB800"/>
+  <text x="352" y="546" text-anchor="end" class="ts">近地点 200 km（距地表）</text>
+  <path class="lead" d="M352 538 L372 500"/>
+
+  <!-- 走廊边界标注 -->
+  <text x="676" y="252" text-anchor="middle" class="tl" fill="#00D4FF">建议走廊上界 442,060 km</text>
+  <path d="M676 258 L676 276" stroke="#00D4FF" stroke-width="1"/>
+  <text x="600" y="512" text-anchor="middle" class="tl" fill="#00D4FF">建议走廊下界 326,740 km</text>
+  <path d="M600 506 L600 490" stroke="#00D4FF" stroke-width="1"/>
+  <!-- 走廊整带直标（规格指定文案） -->
+  <text x="480" y="212" text-anchor="middle" class="tl" fill="#00D4FF">建议走廊 326,740 – 442,060 km</text>
+  <path d="M480 218 L480 246" stroke="#00D4FF" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- 带心标注 -->
+  <text x="520" y="580" text-anchor="middle" class="ts">名义远地点 384,400 km（地月距离）</text>
+  <path d="M520 572 L520 520" stroke="#8BA3C7" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- 图例 -->
+  <rect x="40" y="150" width="216" height="112" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="54" y="172" class="hd">图例</text>
+  <rect x="54" y="184" width="28" height="14" fill="#00D4FF" fill-opacity="0.2" stroke="#00D4FF" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="92" y="195" class="ts">建议走廊带（±15%）</text>
+  <line x1="54" y1="214" x2="82" y2="214" stroke="#FFB800" stroke-width="3"/>
+  <text x="92" y="218" class="ts">实际转移椭圆</text>
+  <line x1="54" y1="234" x2="82" y2="234" stroke="#8BA3C7" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <text x="92" y="238" class="ts">名义椭圆（带心）</text>
+  <circle cx="68" cy="254" r="5" fill="#FFB800"/>
+  <text x="92" y="258" class="ts">远地点标记</text>
+
+  <!-- ============ 右侧：走廊数据面板 ============ -->
+  <rect x="796" y="128" width="184" height="492" rx="4" fill="#111827" stroke="#1E3A5F"/>
+  <text x="814" y="156" class="hd">走廊数据</text>
+  <line x1="814" y1="166" x2="962" y2="166" stroke="#1E3A5F"/>
+
+  <text x="814" y="194" class="ts">判定结果</text>
+  <text x="962" y="196" text-anchor="end" font-size="14" font-weight="700" fill="#26DE81">走廊内 √</text>
+
+  <text x="814" y="222" class="ts">走廊偏移</text>
+  <text x="962" y="224" text-anchor="end" class="num" font-size="22">+3%</text>
+  <text x="962" y="242" text-anchor="end" class="tiny">offset 归一化 +0.20</text>
+
+  <line x1="814" y1="258" x2="962" y2="258" stroke="#1E3A5F"/>
+  <text x="814" y="282" class="ts">名义远地点</text>
+  <text x="962" y="284" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FFB800">384,400</text>
+  <text x="814" y="302" class="ts">实际远地点</text>
+  <text x="962" y="304" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FFB800">395,900</text>
+  <text x="814" y="322" class="ts">走廊下界</text>
+  <text x="962" y="324" text-anchor="end" class="mono" font-size="13" fill="#8BA3C7">326,740</text>
+  <text x="814" y="342" class="ts">走廊上界</text>
+  <text x="962" y="344" text-anchor="end" class="mono" font-size="13" fill="#8BA3C7">442,060</text>
+
+  <line x1="814" y1="360" x2="962" y2="360" stroke="#1E3A5F"/>
+  <text x="814" y="384" class="ts">近地点（距地表）</text>
+  <text x="962" y="386" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FFB800">200 km</text>
+  <text x="814" y="404" class="ts">偏心率 e</text>
+  <text x="962" y="406" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FFB800">0.967</text>
+  <text x="814" y="424" class="ts">半长轴 a</text>
+  <text x="962" y="426" text-anchor="end" class="mono" font-size="14" font-weight="700" fill="#FFB800">201,200 km</text>
+
+  <line x1="814" y1="442" x2="962" y2="442" stroke="#1E3A5F"/>
+  <text x="814" y="466" class="ts">LOI 所需 Δv</text>
+  <text x="962" y="468" text-anchor="end" class="num" font-size="20">0.91</text>
+  <text x="962" y="486" text-anchor="end" class="tiny">带心 0.90 · 带缘 1.39</text>
+
+  <rect x="814" y="500" width="148" height="56" rx="4" fill="#0F172A" stroke="#1E3A5F"/>
+  <text x="828" y="522" font-size="11" fill="#8BA3C7">走廊带心</text>
+  <text x="828" y="542" font-size="11" fill="#8BA3C7">＝ LEO 点沿切向</text>
+  <text x="828" y="558" font-size="11" fill="#8BA3C7">烧霍曼解 约 3.13 km/s</text>
+
+  <text x="814" y="586" class="tiny">|offset| &gt; 1 → 偏出走廊</text>
+  <text x="814" y="604" class="tiny">近地点高度 &lt; 100 km → 撞地</text>
+
+  <text x="20" y="634" class="tiny">※ 数值为界面示意，以 physics-model / phase2-spec 为准</text>
+</svg>
